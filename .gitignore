@@ -1,29 +1,40 @@
-# Python
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
-*.so
-.Python
+*.pyo
 *.egg-info/
+.eggs/
+dist/
+build/
+.venv/
 venv/
 env/
 
-# Jupyter
-.ipynb_checkpoints
+# ── Jupyter ───────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
 
-# Data files
-data/raw/*.csv
-data/raw/*.parquet
-data/processed/*
+# ── LaTeX build artefacts ─────────────────────────────────────────────────────
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.lof
+paper/*.lot
 
-# macOS
+# ── macOS ─────────────────────────────────────────────────────────────────────
 .DS_Store
+._*
 
-# Logs
-*.log
-
-# IDE
+# ── IDE / editor ──────────────────────────────────────────────────────────────
 .vscode/
 .idea/
+*.swp
+*.swo
 
-.DS_Store
-~$*.docx
+# ── Large data (keep in results/ but exclude if above GitHub 100 MB limit) ────
+# results/walk_forward_results.pkl

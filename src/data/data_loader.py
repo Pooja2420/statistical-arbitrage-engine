@@ -16,26 +16,28 @@ import yfinance as yf
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
 
-# A representative universe of liquid S&P 500 stocks across sectors
+# 50 large-capitalisation S&P 500 equities across 8 GICS sectors
+# (Information Technology, Health Care, Financials, Consumer Discretionary,
+#  Communication Services, Industrials, Consumer Staples, Energy)
+# This matches the universe described in Section 3 of the paper.
+# C(50,2) = 1,225 candidate pairs per fold.
 SP500_UNIVERSE = [
-    # Technology
-    "AAPL", "MSFT", "GOOGL", "META", "NVDA", "ADBE", "CRM", "CSCO", "INTC", "TXN", "QCOM", "IBM",
-    # Financials
+    # Information Technology (10)
+    "AAPL", "MSFT", "GOOGL", "META", "NVDA", "ADBE", "CRM", "CSCO", "INTC", "TXN",
+    # Financials (8)
     "JPM", "BAC", "V", "MA", "GS", "MS", "AXP", "BLK",
-    # Consumer Discretionary
-    "AMZN", "TSLA", "HD", "NKE", "MCD", "SBUX", "LOW", "TGT",
-    # Consumer Staples
+    # Consumer Discretionary (6)
+    "AMZN", "TSLA", "HD", "NKE", "MCD", "SBUX",
+    # Consumer Staples (6)
     "WMT", "PG", "KO", "PEP", "COST", "PM",
-    # Healthcare
-    "JNJ", "PFE", "MRK", "ABT", "TMO", "ABBV", "DHR", "MDT", "BMY",
-    # Communication
+    # Health Care (8)
+    "JNJ", "PFE", "MRK", "ABT", "TMO", "ABBV", "DHR", "BMY",
+    # Communication Services (5)
     "DIS", "NFLX", "CMCSA", "VZ", "T",
-    # Industrials
+    # Industrials (5)
     "UNP", "HON", "UPS", "RTX", "ACN",
-    # Energy
+    # Energy (2)
     "CVX", "XOM",
-    # Utilities / Materials
-    "NEE", "LIN",
 ]
 
 

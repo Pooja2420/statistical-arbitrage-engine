@@ -1,0 +1,2242 @@
+2026-04-19 13:43:42,619 [INFO] Downloading S&P 500 price data (2020–2024)…
+2026-04-19 13:43:42,619 [INFO] DataLoader initialised: 2020-01-01 → 2024-12-31
+2026-04-19 13:43:42,619 [INFO] Fetching 50 tickers from Yahoo Finance…
+2026-04-19 13:43:44,615 [INFO] Fetched price matrix: (1257, 50)
+2026-04-19 13:43:44,677 [INFO] Cached universe to data/raw/sp500_universe.parquet  shape=(1257, 50)
+2026-04-19 13:43:44,677 [INFO] Downloaded price matrix: (1257, 50)
+2026-04-19 13:43:44,677 [INFO] ============================================================
+2026-04-19 13:43:44,677 [INFO] QME 2026 PAPER — Walk-Forward Analysis
+2026-04-19 13:43:44,677 [INFO] Price data shape: (1257, 50)  (2020-01-02 → 2024-12-30)
+2026-04-19 13:43:44,677 [INFO] ============================================================
+2026-04-19 13:43:44,677 [INFO] Running survivorship bias audit…
+2026-04-19 13:43:44,678 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:43:44,678 [INFO] Walk-forward design: 14 folds  (train=252, test=126, step=63 days)
+2026-04-19 13:43:44,678 [INFO] === Running branch: ols ===
+2026-04-19 13:43:44,678 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:43:44,679 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=ols  universe=50 tickers
+2026-04-19 13:43:44,679 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:43:45,232 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:43:45,788 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:43:46,345 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:43:46,959 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:43:47,545 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:43:48,100 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:43:48,633 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:43:49,172 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:43:49,765 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:43:50,386 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:43:50,979 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:43:51,538 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:43:51,693 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:43:51,801 [INFO] Fold 1 [ols] — 10 pairs, 35 trades, Sharpe=-0.16
+2026-04-19 13:43:51,801 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=ols  universe=50 tickers
+2026-04-19 13:43:51,801 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:43:52,401 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:43:52,975 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:43:53,537 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:43:54,090 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:43:54,646 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:43:55,198 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:43:55,748 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:43:56,302 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:43:56,856 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:43:57,430 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:43:57,982 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:43:58,537 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:43:58,676 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:43:58,750 [INFO] Fold 2 [ols] — 10 pairs, 41 trades, Sharpe=-1.66
+2026-04-19 13:43:58,750 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=ols  universe=50 tickers
+2026-04-19 13:43:58,750 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:43:59,326 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:43:59,944 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:44:00,518 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:44:01,130 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:44:01,689 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:44:02,243 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:44:02,771 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:44:03,321 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:44:03,845 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:44:04,385 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:44:04,945 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:44:05,501 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:44:05,646 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:44:05,720 [INFO] Fold 3 [ols] — 10 pairs, 39 trades, Sharpe=0.94
+2026-04-19 13:44:05,721 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=ols  universe=50 tickers
+2026-04-19 13:44:05,721 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:06,284 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:44:06,847 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:44:07,424 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:44:07,978 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:44:08,540 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:44:09,093 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:44:09,652 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:44:10,206 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:44:10,761 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:44:11,320 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:44:11,874 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:44:12,428 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:44:12,567 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:44:12,640 [INFO] Fold 4 [ols] — 10 pairs, 52 trades, Sharpe=-0.29
+2026-04-19 13:44:12,641 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=ols  universe=50 tickers
+2026-04-19 13:44:12,641 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:13,199 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:44:13,759 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:44:14,306 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:44:14,846 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:44:15,372 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:44:15,930 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:44:16,458 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:44:17,000 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:44:17,549 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:44:18,103 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:44:18,662 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:44:19,225 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:44:19,365 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:44:19,440 [INFO] Fold 5 [ols] — 10 pairs, 64 trades, Sharpe=0.90
+2026-04-19 13:44:19,440 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=ols  universe=50 tickers
+2026-04-19 13:44:19,441 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:19,998 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:44:20,560 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:44:21,125 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:44:21,683 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:44:22,236 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:44:22,797 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:44:23,348 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:44:23,911 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:44:24,472 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:44:25,028 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:44:25,584 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:44:26,148 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:44:26,289 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:44:26,363 [INFO] Fold 6 [ols] — 10 pairs, 43 trades, Sharpe=-0.24
+2026-04-19 13:44:26,364 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=ols  universe=50 tickers
+2026-04-19 13:44:26,364 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:26,938 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:44:27,480 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:44:28,026 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:44:28,576 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:44:29,106 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:44:29,688 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:44:30,218 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:44:30,759 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:44:31,327 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:44:31,901 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:44:32,466 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:44:33,026 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:44:33,166 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:44:33,240 [INFO] Fold 7 [ols] — 10 pairs, 43 trades, Sharpe=-0.46
+2026-04-19 13:44:33,240 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=ols  universe=50 tickers
+2026-04-19 13:44:33,241 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:33,804 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:44:34,365 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:44:34,924 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:44:35,483 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:44:36,046 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:44:36,658 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:44:37,218 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:44:37,778 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:44:38,337 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:44:38,895 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:44:39,456 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:44:40,008 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:44:40,141 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:44:40,210 [INFO] Fold 8 [ols] — 10 pairs, 42 trades, Sharpe=0.59
+2026-04-19 13:44:40,210 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=ols  universe=50 tickers
+2026-04-19 13:44:40,210 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:40,762 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:44:41,325 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:44:41,864 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:44:42,423 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:44:42,953 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:44:43,493 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:44:44,055 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:44:44,614 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:44:45,175 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:44:45,742 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:44:46,299 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:44:46,857 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:44:47,000 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:44:47,074 [INFO] Fold 9 [ols] — 10 pairs, 31 trades, Sharpe=0.74
+2026-04-19 13:44:47,075 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=ols  universe=50 tickers
+2026-04-19 13:44:47,075 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:47,639 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:44:48,197 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:44:48,763 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:44:49,323 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:44:49,888 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:44:50,451 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:44:51,011 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:44:51,567 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:44:52,125 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:44:52,687 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:44:53,232 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:44:53,776 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:44:53,913 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:44:53,982 [INFO] Fold 10 [ols] — 10 pairs, 39 trades, Sharpe=-0.54
+2026-04-19 13:44:53,982 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=ols  universe=50 tickers
+2026-04-19 13:44:53,982 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:44:54,530 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:44:55,091 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:44:55,628 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:44:56,190 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:44:56,737 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:44:57,307 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:44:57,874 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:44:58,447 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:44:59,014 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:44:59,583 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:45:00,150 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:45:00,716 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:45:00,860 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:45:00,934 [INFO] Fold 11 [ols] — 10 pairs, 32 trades, Sharpe=-0.10
+2026-04-19 13:45:00,934 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=ols  universe=50 tickers
+2026-04-19 13:45:00,934 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:01,506 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:45:02,077 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:45:02,646 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:45:03,221 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:45:03,793 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:45:04,362 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:45:04,934 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:45:05,508 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:45:06,080 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:45:06,646 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:45:07,192 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:45:07,758 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:45:07,896 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:45:07,994 [INFO] Fold 12 [ols] — 10 pairs, 44 trades, Sharpe=-0.57
+2026-04-19 13:45:07,994 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=ols  universe=50 tickers
+2026-04-19 13:45:07,994 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:08,548 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:45:09,106 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:45:09,666 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:45:10,246 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:45:10,827 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:45:11,397 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:45:11,963 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:45:12,533 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:45:13,101 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:45:13,670 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:45:14,236 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:45:14,802 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:45:14,947 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:45:15,021 [INFO] Fold 13 [ols] — 10 pairs, 52 trades, Sharpe=-0.53
+2026-04-19 13:45:15,022 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=ols  universe=50 tickers
+2026-04-19 13:45:15,022 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:15,589 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:45:16,155 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:45:16,737 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:45:17,353 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:45:17,982 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:45:18,583 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:45:19,193 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:45:19,813 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:45:20,375 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:45:20,944 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:45:21,485 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:45:22,041 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:45:22,184 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:45:22,253 [INFO] Fold 14 [ols] — 10 pairs, 50 trades, Sharpe=-0.80
+2026-04-19 13:45:22,254 [INFO] Branch 'ols' complete: 14 folds, 607 total trades, mean Sharpe=-0.16
+2026-04-19 13:45:22,254 [INFO] === Running branch: kalman ===
+2026-04-19 13:45:22,254 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:45:22,254 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:45:22,254 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:22,828 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:45:23,398 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:45:23,976 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:45:24,548 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:45:25,121 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:45:25,709 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:45:26,303 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:45:26,886 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:45:27,466 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:45:28,192 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:45:28,797 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:45:29,467 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:45:29,630 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:45:29,715 [INFO] Fold 1 [kalman] — 10 pairs, 45 trades, Sharpe=-1.19
+2026-04-19 13:45:29,716 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:45:29,716 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:30,305 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:45:30,891 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:45:31,478 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:45:32,081 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:45:32,667 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:45:33,253 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:45:33,823 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:45:34,384 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:45:34,940 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:45:35,599 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:45:36,224 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:45:36,786 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:45:36,952 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:45:37,029 [INFO] Fold 2 [kalman] — 10 pairs, 50 trades, Sharpe=-3.24
+2026-04-19 13:45:37,030 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:45:37,030 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:37,614 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:45:38,201 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:45:38,793 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:45:39,383 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:45:39,973 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:45:40,559 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:45:41,201 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:45:41,819 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:45:42,406 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:45:42,991 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:45:43,587 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:45:44,176 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:45:44,323 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:45:44,404 [INFO] Fold 3 [kalman] — 10 pairs, 82 trades, Sharpe=-1.50
+2026-04-19 13:45:44,404 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman  universe=50 tickers
+2026-04-19 13:45:44,404 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:44,994 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:45:45,582 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:45:46,171 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:45:46,760 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:45:47,350 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:45:47,915 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:45:48,477 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:45:49,050 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:45:49,619 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:45:50,182 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:45:50,752 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:45:51,329 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:45:51,477 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:45:51,558 [INFO] Fold 4 [kalman] — 10 pairs, 85 trades, Sharpe=1.39
+2026-04-19 13:45:51,559 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:45:51,559 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:52,198 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:45:52,790 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:45:53,377 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:45:53,966 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:45:54,554 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:45:55,145 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:45:55,733 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:45:56,324 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:45:56,913 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:45:57,503 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:45:58,102 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:45:58,695 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:45:58,843 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:45:58,925 [INFO] Fold 5 [kalman] — 10 pairs, 64 trades, Sharpe=-1.39
+2026-04-19 13:45:58,926 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:45:58,926 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:45:59,537 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:46:00,208 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:46:00,802 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:46:01,390 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:46:01,977 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:46:02,568 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:46:03,217 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:46:03,781 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:46:04,367 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:46:04,933 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:46:05,537 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:46:06,132 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:46:06,282 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:46:06,365 [INFO] Fold 6 [kalman] — 10 pairs, 74 trades, Sharpe=-3.52
+2026-04-19 13:46:06,366 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:46:06,366 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:06,959 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:46:07,564 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:46:08,153 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:46:08,747 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:46:09,424 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:46:10,051 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:46:10,647 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:46:11,243 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:46:11,838 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:46:12,430 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:46:13,023 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:46:13,633 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:46:13,781 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:46:13,863 [INFO] Fold 7 [kalman] — 10 pairs, 85 trades, Sharpe=-0.28
+2026-04-19 13:46:13,864 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman  universe=50 tickers
+2026-04-19 13:46:13,864 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:14,461 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:46:15,056 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:46:15,650 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:46:16,241 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:46:16,835 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:46:17,431 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:46:18,043 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:46:18,638 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:46:19,233 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:46:19,831 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:46:20,427 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:46:21,021 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:46:21,168 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:46:21,249 [INFO] Fold 8 [kalman] — 10 pairs, 71 trades, Sharpe=-3.52
+2026-04-19 13:46:21,250 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman  universe=50 tickers
+2026-04-19 13:46:21,250 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:21,861 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:46:22,460 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:46:23,059 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:46:23,657 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:46:24,251 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:46:24,844 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:46:25,441 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:46:26,109 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:46:26,882 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:46:27,485 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:46:28,078 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:46:28,683 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:46:28,831 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:46:28,915 [INFO] Fold 9 [kalman] — 10 pairs, 55 trades, Sharpe=-2.04
+2026-04-19 13:46:28,915 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman  universe=50 tickers
+2026-04-19 13:46:28,915 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:29,513 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:46:30,107 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:46:30,700 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:46:31,295 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:46:31,885 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:46:32,487 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:46:33,078 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:46:33,673 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:46:34,263 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:46:34,854 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:46:35,448 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:46:36,036 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:46:36,184 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:46:36,266 [INFO] Fold 10 [kalman] — 10 pairs, 53 trades, Sharpe=-3.16
+2026-04-19 13:46:36,266 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman  universe=50 tickers
+2026-04-19 13:46:36,266 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:36,874 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:46:37,469 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:46:38,063 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:46:38,658 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:46:39,250 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:46:39,843 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:46:40,436 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:46:41,042 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:46:41,634 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:46:42,227 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:46:42,820 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:46:43,413 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:46:43,561 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:46:43,643 [INFO] Fold 11 [kalman] — 10 pairs, 60 trades, Sharpe=-4.72
+2026-04-19 13:46:43,644 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman  universe=50 tickers
+2026-04-19 13:46:43,644 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:44,280 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:46:44,890 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:46:45,492 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:46:46,108 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:46:46,716 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:46:47,318 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:46:47,924 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:46:48,529 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:46:49,143 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:46:49,862 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:46:50,462 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:46:51,066 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:46:51,215 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:46:51,298 [INFO] Fold 12 [kalman] — 10 pairs, 65 trades, Sharpe=-1.63
+2026-04-19 13:46:51,298 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman  universe=50 tickers
+2026-04-19 13:46:51,298 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:51,896 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:46:52,495 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:46:53,094 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:46:53,705 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:46:54,330 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:46:54,996 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:46:55,626 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:46:56,225 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:46:56,836 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:46:57,437 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:46:58,032 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:46:58,628 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:46:58,779 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:46:58,864 [INFO] Fold 13 [kalman] — 10 pairs, 77 trades, Sharpe=-2.43
+2026-04-19 13:46:58,865 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman  universe=50 tickers
+2026-04-19 13:46:58,865 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:46:59,465 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:47:00,070 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:47:00,678 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:47:01,290 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:47:01,887 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:47:02,488 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:47:03,089 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:47:03,743 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:47:04,442 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:47:05,281 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:47:06,205 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:47:06,809 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:47:06,955 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:47:07,039 [INFO] Fold 14 [kalman] — 10 pairs, 66 trades, Sharpe=-1.86
+2026-04-19 13:47:07,039 [INFO] Branch 'kalman' complete: 14 folds, 932 total trades, mean Sharpe=-2.08
+2026-04-19 13:47:07,040 [INFO] === Running branch: kalman_hmm ===
+2026-04-19 13:47:07,040 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:47:07,040 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:47:07,041 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:47:07,760 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:47:08,357 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:47:08,936 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:47:09,519 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:47:10,140 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:47:10,753 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:47:11,332 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:47:11,916 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:47:12,495 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:47:13,074 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:47:13,689 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:47:14,310 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:47:14,457 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:47:15,760 [WARNING] Model is not converging.  Current: 1363.2054855976214 is not greater than 1363.2346922065933. Delta is -0.02920660897189009
+2026-04-19 13:47:16,593 [WARNING] Model is not converging.  Current: 1170.8820953078484 is not greater than 1171.1011513338037. Delta is -0.21905602595529672
+2026-04-19 13:47:18,295 [WARNING] Model is not converging.  Current: 1537.9834758749803 is not greater than 1539.2389836721882. Delta is -1.2555077972078834
+2026-04-19 13:47:18,935 [INFO] Fold 1 [kalman_hmm] — 10 pairs, 27 trades, Sharpe=-2.16
+2026-04-19 13:47:18,936 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:47:18,936 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:47:19,519 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:47:20,097 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:47:20,709 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:47:21,317 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:47:21,887 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:47:22,484 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:47:23,087 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:47:23,686 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:47:24,290 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:47:24,880 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:47:25,451 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:47:26,023 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:47:26,167 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:47:26,385 [WARNING] Model is not converging.  Current: 1500.6626457632613 is not greater than 1501.7375318488942. Delta is -1.0748860856328974
+2026-04-19 13:47:28,824 [WARNING] Model is not converging.  Current: 1574.760654911585 is not greater than 1577.0190292239527. Delta is -2.2583743123675504
+2026-04-19 13:47:30,275 [INFO] Fold 2 [kalman_hmm] — 10 pairs, 29 trades, Sharpe=-2.53
+2026-04-19 13:47:30,276 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:47:30,276 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:47:30,872 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:47:31,473 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:47:32,103 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:47:32,790 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:47:33,385 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:47:33,955 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:47:34,525 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:47:35,116 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:47:35,746 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:47:36,336 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:47:36,905 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:47:37,473 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:47:37,617 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:47:40,688 [WARNING] Model is not converging.  Current: 1639.9725506891095 is not greater than 1641.0900518492579. Delta is -1.117501160148322
+2026-04-19 13:47:41,489 [WARNING] Model is not converging.  Current: 1600.0975327416777 is not greater than 1601.2979101550184. Delta is -1.200377413340675
+2026-04-19 13:47:41,692 [INFO] Fold 3 [kalman_hmm] — 10 pairs, 36 trades, Sharpe=-0.63
+2026-04-19 13:47:41,692 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:47:41,693 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:47:42,325 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:47:42,927 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:47:43,629 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:47:44,247 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:47:44,876 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:47:45,469 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:47:46,062 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:47:46,676 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:47:47,276 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:47:47,871 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:47:48,466 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:47:49,060 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:47:49,209 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:47:50,725 [WARNING] Model is not converging.  Current: 1852.740847864877 is not greater than 1856.1846797331725. Delta is -3.443831868295547
+2026-04-19 13:47:51,579 [WARNING] Model is not converging.  Current: 1742.6652941535658 is not greater than 1743.4610732464341. Delta is -0.7957790928683153
+2026-04-19 13:47:52,514 [WARNING] Model is not converging.  Current: 1619.7632643106717 is not greater than 1620.6469343614149. Delta is -0.8836700507431487
+2026-04-19 13:47:53,001 [WARNING] Model is not converging.  Current: 1405.2413980234169 is not greater than 1405.6161329066488. Delta is -0.37473488323189486
+2026-04-19 13:47:53,676 [INFO] Fold 4 [kalman_hmm] — 10 pairs, 42 trades, Sharpe=0.84
+2026-04-19 13:47:53,677 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:47:53,677 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:47:54,331 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:47:54,941 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:47:55,539 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:47:56,135 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:47:56,729 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:47:57,323 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:47:57,914 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:47:58,508 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:47:59,103 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:47:59,712 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:48:00,305 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:48:00,897 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:48:01,046 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:48:03,382 [WARNING] Model is not converging.  Current: 1657.16753222182 is not greater than 1658.4958178070451. Delta is -1.3282855852251032
+2026-04-19 13:48:04,641 [WARNING] Model is not converging.  Current: 1617.412827411534 is not greater than 1617.6380057333129. Delta is -0.2251783217789125
+2026-04-19 13:48:05,275 [INFO] Fold 5 [kalman_hmm] — 10 pairs, 45 trades, Sharpe=-1.62
+2026-04-19 13:48:05,276 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:48:05,276 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:48:05,874 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:48:06,482 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:48:07,077 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:48:07,672 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:48:08,264 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:48:08,883 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:48:09,485 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:48:10,089 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:48:10,684 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:48:11,286 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:48:11,884 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:48:12,482 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:48:12,634 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:48:12,881 [WARNING] Model is not converging.  Current: 1237.5249065300238 is not greater than 1237.6429060750506. Delta is -0.11799954502680521
+2026-04-19 13:48:15,842 [WARNING] Model is not converging.  Current: 1797.8641230967032 is not greater than 1801.3549905230614. Delta is -3.490867426358136
+2026-04-19 13:48:16,983 [INFO] Fold 6 [kalman_hmm] — 10 pairs, 46 trades, Sharpe=-3.05
+2026-04-19 13:48:16,984 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:48:16,984 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:48:17,643 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:48:18,306 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:48:18,907 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:48:19,533 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:48:20,139 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:48:20,745 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:48:21,351 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:48:21,950 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:48:22,573 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:48:23,177 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:48:23,780 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:48:24,387 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:48:24,536 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:48:26,924 [WARNING] Model is not converging.  Current: 1612.087887165249 is not greater than 1612.1059846355963. Delta is -0.018097470347356648
+2026-04-19 13:48:27,793 [WARNING] Model is not converging.  Current: 1044.713700652134 is not greater than 1044.7138137500494. Delta is -0.00011309791534586111
+2026-04-19 13:48:28,859 [INFO] Fold 7 [kalman_hmm] — 10 pairs, 20 trades, Sharpe=1.50
+2026-04-19 13:48:28,860 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:48:28,860 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:48:29,465 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:48:30,068 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:48:30,670 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:48:31,273 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:48:31,885 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:48:32,493 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:48:33,091 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:48:33,690 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:48:34,292 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:48:34,906 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:48:35,505 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:48:36,105 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:48:36,254 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:48:37,757 [WARNING] Model is not converging.  Current: 1635.0954069401644 is not greater than 1635.8974468003696. Delta is -0.802039860205241
+2026-04-19 13:48:38,180 [WARNING] Model is not converging.  Current: 1339.3342509271301 is not greater than 1339.335332561468. Delta is -0.0010816343378792226
+2026-04-19 13:48:38,596 [WARNING] Model is not converging.  Current: 1695.0593243300757 is not greater than 1697.3602965269936. Delta is -2.3009721969178827
+2026-04-19 13:48:40,489 [INFO] Fold 8 [kalman_hmm] — 10 pairs, 41 trades, Sharpe=-2.86
+2026-04-19 13:48:40,490 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:48:40,490 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:48:41,095 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:48:41,701 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:48:42,315 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:48:42,915 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:48:43,515 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:48:44,115 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:48:44,715 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:48:45,313 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:48:45,913 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:48:46,512 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:48:47,111 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:48:47,732 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:48:47,882 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:48:49,026 [WARNING] Model is not converging.  Current: 1702.5425275460068 is not greater than 1703.590281545877. Delta is -1.0477539998701104
+2026-04-19 13:48:49,450 [WARNING] Model is not converging.  Current: 1712.0366632296293 is not greater than 1714.4156169491937. Delta is -2.378953719564379
+2026-04-19 13:48:49,868 [WARNING] Model is not converging.  Current: 1443.4546484302107 is not greater than 1444.2256494983862. Delta is -0.7710010681755648
+2026-04-19 13:48:52,206 [INFO] Fold 9 [kalman_hmm] — 10 pairs, 27 trades, Sharpe=-2.04
+2026-04-19 13:48:52,206 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:48:52,206 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:48:52,814 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:48:53,416 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:48:54,018 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:48:54,639 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:48:55,240 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:48:55,842 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:48:56,441 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:48:57,040 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:48:57,640 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:48:58,241 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:48:58,840 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:48:59,443 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:48:59,593 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:49:01,542 [WARNING] Model is not converging.  Current: 1612.6101929926297 is not greater than 1613.743287104977. Delta is -1.1330941123474076
+2026-04-19 13:49:02,388 [WARNING] Model is not converging.  Current: 992.4762868595554 is not greater than 992.4764360615778. Delta is -0.0001492020223849977
+2026-04-19 13:49:03,862 [INFO] Fold 10 [kalman_hmm] — 10 pairs, 42 trades, Sharpe=-3.27
+2026-04-19 13:49:03,863 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:49:03,863 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:49:04,474 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:49:05,078 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:49:05,676 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:49:06,292 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:49:06,895 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:49:07,496 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:49:08,096 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:49:08,694 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:49:09,293 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:49:09,892 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:49:10,495 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:49:11,094 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:49:11,244 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:49:11,918 [WARNING] Model is not converging.  Current: 1589.3649964764252 is not greater than 1591.0350552040616. Delta is -1.6700587276363876
+2026-04-19 13:49:12,345 [WARNING] Model is not converging.  Current: 1693.1402478675582 is not greater than 1695.3619101894408. Delta is -2.2216623218826044
+2026-04-19 13:49:12,777 [WARNING] Model is not converging.  Current: 1240.6369058589519 is not greater than 1240.6372689015186. Delta is -0.00036304256673247437
+2026-04-19 13:49:13,196 [WARNING] Model is not converging.  Current: 1248.29463050148 is not greater than 1248.7592909149712. Delta is -0.46466041349117404
+2026-04-19 13:49:13,617 [WARNING] Model is not converging.  Current: 1467.0128262978233 is not greater than 1467.4527947368667. Delta is -0.4399684390434686
+2026-04-19 13:49:14,883 [WARNING] Model is not converging.  Current: 1449.0366560639593 is not greater than 1449.6205461777795. Delta is -0.5838901138201891
+2026-04-19 13:49:15,510 [INFO] Fold 11 [kalman_hmm] — 10 pairs, 24 trades, Sharpe=-2.81
+2026-04-19 13:49:15,510 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:49:15,510 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:49:16,121 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:49:16,723 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:49:17,327 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:49:17,945 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:49:18,548 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:49:19,196 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:49:19,799 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:49:20,403 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:49:21,006 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:49:21,619 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:49:22,327 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:49:22,983 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:49:23,134 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:49:23,368 [WARNING] Model is not converging.  Current: 1658.9721486824567 is not greater than 1659.8149514491972. Delta is -0.8428027667405331
+2026-04-19 13:49:24,702 [WARNING] Model is not converging.  Current: 1396.145384214318 is not greater than 1396.5476088996922. Delta is -0.40222468537422174
+2026-04-19 13:49:25,989 [WARNING] Model is not converging.  Current: 1198.07988996122 is not greater than 1198.145933131475. Delta is -0.0660431702549431
+2026-04-19 13:49:27,263 [WARNING] Model is not converging.  Current: 1893.7863789142955 is not greater than 1895.5624741337942. Delta is -1.7760952194987567
+2026-04-19 13:49:27,475 [INFO] Fold 12 [kalman_hmm] — 10 pairs, 36 trades, Sharpe=-0.62
+2026-04-19 13:49:27,476 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:49:27,476 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:49:28,089 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:49:28,699 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:49:29,305 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:49:29,927 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:49:30,537 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:49:31,150 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:49:31,758 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:49:32,383 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:49:33,000 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:49:33,635 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:49:34,319 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:49:35,016 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:49:35,205 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:49:37,640 [WARNING] Model is not converging.  Current: 1739.8189186103807 is not greater than 1741.1071322807538. Delta is -1.2882136703731248
+2026-04-19 13:49:38,487 [WARNING] Model is not converging.  Current: 1633.9283623962656 is not greater than 1634.6560750689748. Delta is -0.7277126727092309
+2026-04-19 13:49:38,915 [WARNING] Model is not converging.  Current: 1333.0903765782 is not greater than 1333.5407366537152. Delta is -0.45036007551516377
+2026-04-19 13:49:39,331 [WARNING] Model is not converging.  Current: 1240.825907495805 is not greater than 1240.9767712801067. Delta is -0.15086378430169134
+2026-04-19 13:49:39,542 [INFO] Fold 13 [kalman_hmm] — 10 pairs, 40 trades, Sharpe=-2.67
+2026-04-19 13:49:39,543 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman_hmm  universe=50 tickers
+2026-04-19 13:49:39,543 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:49:40,152 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:49:40,778 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:49:41,443 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:49:42,054 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:49:42,678 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:49:43,281 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:49:43,886 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:49:44,489 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:49:45,118 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:49:45,772 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:49:46,381 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:49:46,988 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:49:47,149 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:49:47,392 [WARNING] Model is not converging.  Current: 1631.7185716296497 is not greater than 1633.0633038035044. Delta is -1.344732173854709
+2026-04-19 13:49:47,813 [WARNING] Model is not converging.  Current: 1660.2431367779297 is not greater than 1662.025985606852. Delta is -1.7828488289221696
+2026-04-19 13:49:49,091 [WARNING] Model is not converging.  Current: 1687.9159911862944 is not greater than 1690.1539543491115. Delta is -2.2379631628170955
+2026-04-19 13:49:51,230 [WARNING] Model is not converging.  Current: 1573.8656890132065 is not greater than 1574.3171812365458. Delta is -0.45149222333930084
+2026-04-19 13:49:51,436 [INFO] Fold 14 [kalman_hmm] — 10 pairs, 53 trades, Sharpe=-1.47
+2026-04-19 13:49:51,436 [INFO] Branch 'kalman_hmm' complete: 14 folds, 508 total trades, mean Sharpe=-1.67
+2026-04-19 13:49:51,436 [INFO] === Running branch: ols_capped ===
+2026-04-19 13:49:51,436 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:49:51,437 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=ols_capped  universe=50 tickers
+2026-04-19 13:49:51,437 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:49:52,055 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:49:52,682 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:49:53,293 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:49:53,909 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:49:54,522 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:49:55,133 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:49:55,757 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:49:56,364 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:49:56,981 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:49:57,604 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:49:58,238 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:49:58,928 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:49:59,087 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:49:59,166 [INFO] Fold 1 [ols_capped] — 10 pairs, 119 trades, Sharpe=-2.03
+2026-04-19 13:49:59,167 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=ols_capped  universe=50 tickers
+2026-04-19 13:49:59,167 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:49:59,777 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:50:00,394 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:50:01,008 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:50:01,625 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:50:02,244 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:50:02,868 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:50:03,484 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:50:04,108 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:50:04,747 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:50:05,373 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:50:05,990 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:50:06,680 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:50:06,828 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:50:06,903 [INFO] Fold 2 [ols_capped] — 10 pairs, 167 trades, Sharpe=-3.06
+2026-04-19 13:50:06,904 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:06,904 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:07,560 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:50:08,230 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:50:08,900 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:50:09,557 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:50:10,145 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:50:10,745 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:50:11,337 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:50:12,028 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:50:12,619 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:50:13,275 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:50:13,941 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:50:14,671 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:50:14,832 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:50:14,923 [INFO] Fold 3 [ols_capped] — 10 pairs, 154 trades, Sharpe=-0.55
+2026-04-19 13:50:14,925 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:14,925 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:15,576 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:50:16,433 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:50:17,098 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:50:17,707 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:50:18,502 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:50:19,239 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:50:19,843 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:50:20,485 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:50:21,177 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:50:21,802 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:50:22,563 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:50:23,212 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:50:23,367 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:50:23,445 [INFO] Fold 4 [ols_capped] — 10 pairs, 163 trades, Sharpe=-1.38
+2026-04-19 13:50:23,446 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:23,446 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:24,064 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:50:24,779 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:50:25,725 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:50:26,538 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:50:27,312 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:50:28,214 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:50:28,915 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:50:29,551 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:50:30,196 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:50:30,842 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:50:31,491 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:50:32,135 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:50:32,292 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:50:32,392 [INFO] Fold 5 [ols_capped] — 10 pairs, 179 trades, Sharpe=0.44
+2026-04-19 13:50:32,393 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:32,393 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:33,137 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:50:33,788 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:50:34,396 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:50:35,007 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:50:35,618 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:50:36,228 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:50:36,857 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:50:37,518 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:50:38,200 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:50:38,897 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:50:39,542 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:50:40,155 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:50:40,308 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:50:40,386 [INFO] Fold 6 [ols_capped] — 10 pairs, 129 trades, Sharpe=-0.38
+2026-04-19 13:50:40,387 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:40,387 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:41,017 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:50:41,629 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:50:42,240 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:50:42,861 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:50:43,549 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:50:44,173 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:50:44,805 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:50:45,464 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:50:46,081 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:50:46,691 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:50:47,307 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:50:47,918 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:50:48,070 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:50:48,148 [INFO] Fold 7 [ols_capped] — 10 pairs, 134 trades, Sharpe=-0.87
+2026-04-19 13:50:48,149 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:48,149 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:48,765 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:50:49,376 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:50:49,987 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:50:50,600 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:50:51,209 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:50:51,820 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:50:52,431 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:50:53,061 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:50:53,672 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:50:54,279 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:50:54,888 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:50:55,498 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:50:55,651 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:50:55,727 [INFO] Fold 8 [ols_capped] — 10 pairs, 147 trades, Sharpe=0.40
+2026-04-19 13:50:55,728 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=ols_capped  universe=50 tickers
+2026-04-19 13:50:55,728 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:50:56,339 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:50:56,951 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:50:57,561 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:50:58,171 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:50:58,779 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:50:59,409 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:51:00,019 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:51:00,628 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:51:01,238 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:51:01,845 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:51:02,453 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:51:03,061 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:51:03,213 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:51:03,291 [INFO] Fold 9 [ols_capped] — 10 pairs, 134 trades, Sharpe=-1.29
+2026-04-19 13:51:03,292 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=ols_capped  universe=50 tickers
+2026-04-19 13:51:03,292 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:03,908 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:51:04,521 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:51:05,156 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:51:05,768 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:51:06,377 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:51:06,987 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:51:07,596 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:51:08,205 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:51:08,812 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:51:09,422 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:51:10,030 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:51:10,639 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:51:10,792 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:51:10,870 [INFO] Fold 10 [ols_capped] — 10 pairs, 157 trades, Sharpe=-1.23
+2026-04-19 13:51:10,871 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=ols_capped  universe=50 tickers
+2026-04-19 13:51:10,871 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:11,505 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:51:12,116 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:51:12,729 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:51:13,338 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:51:13,945 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:14,552 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:15,164 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:51:15,773 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:51:16,381 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:51:16,988 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:51:17,621 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:51:18,231 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:51:18,384 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:51:18,461 [INFO] Fold 11 [ols_capped] — 10 pairs, 149 trades, Sharpe=-1.22
+2026-04-19 13:51:18,462 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=ols_capped  universe=50 tickers
+2026-04-19 13:51:18,462 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:19,073 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:51:19,678 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:51:20,287 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:51:20,896 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:51:21,502 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:51:22,109 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:51:22,719 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:51:23,331 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:51:23,958 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:51:24,564 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:51:25,190 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:51:25,795 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:51:25,946 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:51:26,024 [INFO] Fold 12 [ols_capped] — 10 pairs, 160 trades, Sharpe=-2.52
+2026-04-19 13:51:26,025 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=ols_capped  universe=50 tickers
+2026-04-19 13:51:26,025 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:26,634 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:27,245 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:51:27,859 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:51:28,471 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:51:29,078 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:51:29,687 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:51:30,313 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:51:30,922 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:51:31,535 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:51:32,143 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:51:32,757 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:51:33,376 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:51:33,533 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:51:33,611 [INFO] Fold 13 [ols_capped] — 10 pairs, 164 trades, Sharpe=-1.46
+2026-04-19 13:51:33,611 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=ols_capped  universe=50 tickers
+2026-04-19 13:51:33,612 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:34,226 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:51:34,836 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:51:35,465 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:51:36,077 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:51:36,689 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:51:37,297 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:51:37,908 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:51:38,517 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:39,127 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:51:39,734 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:51:40,365 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:51:40,974 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:51:41,126 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:51:41,205 [INFO] Fold 14 [ols_capped] — 10 pairs, 194 trades, Sharpe=-1.00
+2026-04-19 13:51:41,205 [INFO] Branch 'ols_capped' complete: 14 folds, 2150 total trades, mean Sharpe=-1.15
+2026-04-19 13:51:41,205 [INFO] === Running branch: kalman_adaptive ===
+2026-04-19 13:51:41,205 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:51:41,206 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:51:41,206 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:41,822 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:51:42,443 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:51:43,075 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:51:43,773 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:44,510 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:45,127 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:51:45,742 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:51:46,361 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:51:47,109 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:51:47,734 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:51:48,350 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:51:48,971 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:51:49,128 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:51:49,219 [INFO] Fold 1 [kalman_adaptive] — 10 pairs, 52 trades, Sharpe=-0.75
+2026-04-19 13:51:49,219 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:51:49,219 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:49,836 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:51:50,473 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:51:51,086 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:51:51,702 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:51:52,316 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:51:52,929 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:51:53,543 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:51:54,157 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:51:54,768 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:51:55,400 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:51:56,020 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:51:56,607 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:51:56,755 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:51:56,841 [INFO] Fold 2 [kalman_adaptive] — 10 pairs, 55 trades, Sharpe=-1.14
+2026-04-19 13:51:56,842 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:51:56,842 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:51:57,434 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:51:58,027 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:51:58,639 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:51:59,238 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:51:59,824 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:52:00,409 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:52:00,992 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:52:01,589 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:52:02,173 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:52:02,759 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:52:03,343 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:52:03,926 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:52:04,072 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:52:04,158 [INFO] Fold 3 [kalman_adaptive] — 10 pairs, 86 trades, Sharpe=-0.70
+2026-04-19 13:52:04,158 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:04,158 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:04,744 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:52:05,317 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:52:05,908 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:52:06,509 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:52:07,189 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:52:07,838 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:52:08,452 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:52:09,068 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:52:09,682 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:52:10,295 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:52:10,909 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:52:11,526 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:52:11,679 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:52:11,770 [INFO] Fold 4 [kalman_adaptive] — 10 pairs, 107 trades, Sharpe=0.75
+2026-04-19 13:52:11,771 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:11,771 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:12,387 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:52:13,006 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:52:13,622 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:52:14,239 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:52:14,853 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:52:15,474 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:52:16,109 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:52:16,726 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:52:17,341 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:52:17,966 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:52:18,662 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:52:19,331 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:52:19,486 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:52:19,575 [INFO] Fold 5 [kalman_adaptive] — 10 pairs, 85 trades, Sharpe=-2.52
+2026-04-19 13:52:19,576 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:19,576 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:20,236 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:52:20,897 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:52:21,555 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:52:22,237 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:52:22,867 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:52:23,482 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:52:24,104 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:52:24,748 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:52:25,412 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:52:26,094 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:52:26,712 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:52:27,352 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:52:27,505 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:52:27,596 [INFO] Fold 6 [kalman_adaptive] — 10 pairs, 90 trades, Sharpe=-3.03
+2026-04-19 13:52:27,597 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:27,597 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:28,213 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:52:28,833 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:52:29,506 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:52:30,128 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:52:30,769 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:52:31,414 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:52:32,514 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:52:33,238 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:52:33,886 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:52:34,501 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:52:35,205 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:52:35,818 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:52:35,982 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:52:36,075 [INFO] Fold 7 [kalman_adaptive] — 10 pairs, 95 trades, Sharpe=-1.17
+2026-04-19 13:52:36,077 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:36,077 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:36,684 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:52:37,314 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:52:37,944 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:52:38,543 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:52:39,161 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:52:40,063 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:52:40,856 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:52:41,462 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:52:42,107 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:52:42,756 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:52:43,385 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:52:44,111 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:52:44,283 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:52:44,404 [INFO] Fold 8 [kalman_adaptive] — 10 pairs, 82 trades, Sharpe=-3.09
+2026-04-19 13:52:44,405 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:44,405 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:45,237 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:52:45,857 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:52:46,447 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:52:47,038 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:52:47,625 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:52:48,213 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:52:48,799 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:52:49,385 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:52:49,966 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:52:50,549 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:52:51,135 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:52:51,721 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:52:51,868 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:52:51,956 [INFO] Fold 9 [kalman_adaptive] — 10 pairs, 56 trades, Sharpe=-3.73
+2026-04-19 13:52:51,956 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:51,956 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:52,543 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:52:53,129 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:52:53,716 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:52:54,304 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:52:54,890 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:52:55,476 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:52:56,060 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:52:56,645 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:52:57,230 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:52:57,816 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:52:58,416 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:52:59,005 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:52:59,151 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:52:59,240 [INFO] Fold 10 [kalman_adaptive] — 10 pairs, 69 trades, Sharpe=-1.82
+2026-04-19 13:52:59,240 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:52:59,240 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:52:59,835 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:53:00,424 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:53:01,018 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:53:01,609 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:53:02,205 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:02,802 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:03,394 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:53:03,981 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:53:04,535 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:53:05,087 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:53:05,680 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:53:06,270 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:53:06,417 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:53:06,505 [INFO] Fold 11 [kalman_adaptive] — 10 pairs, 65 trades, Sharpe=-3.94
+2026-04-19 13:53:06,505 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:53:06,505 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:07,099 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:53:07,689 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:53:08,278 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:53:08,867 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:53:09,456 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:53:10,037 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:53:10,623 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:53:11,215 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:53:11,802 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:53:12,384 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:53:12,968 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:53:13,551 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:53:13,697 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:53:13,784 [INFO] Fold 12 [kalman_adaptive] — 10 pairs, 75 trades, Sharpe=-0.43
+2026-04-19 13:53:13,785 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:53:13,785 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:14,373 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:14,965 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:53:15,549 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:53:16,137 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:53:16,721 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:53:17,304 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:53:17,886 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:53:18,467 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:53:19,049 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:53:19,685 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:53:20,268 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:53:20,851 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:53:20,997 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:53:21,083 [INFO] Fold 13 [kalman_adaptive] — 10 pairs, 95 trades, Sharpe=-2.74
+2026-04-19 13:53:21,084 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman_adaptive  universe=50 tickers
+2026-04-19 13:53:21,084 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:21,671 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:53:22,252 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:53:22,839 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:53:23,424 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:53:24,009 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:53:24,588 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:53:25,169 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:53:25,751 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:26,331 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:53:26,913 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:53:27,493 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:53:28,076 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:53:28,222 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:53:28,309 [INFO] Fold 14 [kalman_adaptive] — 10 pairs, 76 trades, Sharpe=-2.73
+2026-04-19 13:53:28,309 [INFO] Branch 'kalman_adaptive' complete: 14 folds, 1088 total trades, mean Sharpe=-1.93
+2026-04-19 13:53:28,309 [INFO] === Running branch: kalman_vgate ===
+2026-04-19 13:53:28,310 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:53:28,310 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:53:28,310 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:28,898 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:53:29,487 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:53:30,075 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:53:30,664 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:31,249 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:31,832 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:53:32,416 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:53:33,001 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:53:33,589 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:53:34,178 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:53:34,862 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:53:35,453 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:53:35,602 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:53:35,696 [INFO] Fold 1 [kalman_vgate] — 10 pairs, 22 trades, Sharpe=-0.36
+2026-04-19 13:53:35,697 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:53:35,697 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:36,288 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:53:36,874 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:53:37,491 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:53:38,135 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:53:38,803 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:53:39,564 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:53:40,178 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:53:40,788 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:53:41,397 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:53:42,037 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:53:42,650 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:53:43,261 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:53:43,413 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:53:43,509 [INFO] Fold 2 [kalman_vgate] — 10 pairs, 30 trades, Sharpe=-2.51
+2026-04-19 13:53:43,510 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:53:43,510 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:44,195 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:53:44,861 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:53:45,478 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:53:46,088 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:53:46,702 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:53:47,293 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:53:47,901 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:53:48,595 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:53:49,212 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:53:49,827 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:53:50,442 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:53:51,060 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:53:51,213 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:53:51,311 [INFO] Fold 3 [kalman_vgate] — 10 pairs, 47 trades, Sharpe=0.84
+2026-04-19 13:53:51,312 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:53:51,312 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:51,936 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:53:52,554 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:53:53,172 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:53:53,791 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:53:54,414 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:53:55,024 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:53:55,645 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:53:56,258 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:53:56,866 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:53:57,476 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:53:58,124 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:53:58,735 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:53:58,889 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:53:58,987 [INFO] Fold 4 [kalman_vgate] — 10 pairs, 50 trades, Sharpe=0.40
+2026-04-19 13:53:58,988 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:53:58,988 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:53:59,602 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:54:00,212 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:54:00,829 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:54:01,446 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:54:02,058 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:54:02,676 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:54:03,295 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:54:03,909 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:54:04,533 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:54:05,252 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:54:05,888 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:54:06,521 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:54:06,680 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:54:06,786 [INFO] Fold 5 [kalman_vgate] — 10 pairs, 37 trades, Sharpe=-1.62
+2026-04-19 13:54:06,786 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:06,786 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:07,440 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:54:08,087 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:54:08,719 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:54:09,344 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:54:09,987 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:54:10,622 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:54:11,246 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:54:11,872 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:54:12,505 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:54:13,120 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:54:13,743 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:54:14,383 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:54:14,537 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:54:14,635 [INFO] Fold 6 [kalman_vgate] — 10 pairs, 47 trades, Sharpe=-2.96
+2026-04-19 13:54:14,636 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:14,636 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:15,255 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:54:15,867 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:54:16,488 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:54:17,107 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:54:17,723 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:54:18,350 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:54:18,970 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:54:19,582 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:54:20,194 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:54:20,807 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:54:21,424 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:54:22,047 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:54:22,205 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:54:22,302 [INFO] Fold 7 [kalman_vgate] — 10 pairs, 50 trades, Sharpe=0.21
+2026-04-19 13:54:22,303 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:22,303 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:22,923 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:54:23,543 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:54:24,185 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:54:24,802 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:54:25,417 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:54:26,032 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:54:26,724 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:54:27,366 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:54:27,999 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:54:28,629 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:54:29,248 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:54:29,863 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:54:30,025 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:54:30,148 [INFO] Fold 8 [kalman_vgate] — 10 pairs, 40 trades, Sharpe=-2.07
+2026-04-19 13:54:30,148 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:30,149 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:30,755 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:54:31,390 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:54:32,012 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:54:32,628 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:54:33,324 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:54:33,991 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:54:34,643 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:54:35,340 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:54:36,172 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:54:36,815 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:54:37,416 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:54:38,167 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:54:38,344 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:54:38,453 [INFO] Fold 9 [kalman_vgate] — 10 pairs, 30 trades, Sharpe=0.31
+2026-04-19 13:54:38,454 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:38,454 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:39,084 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:54:39,706 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:54:40,352 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:54:40,969 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:54:41,799 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:54:42,471 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:54:43,122 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:54:43,969 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:54:44,898 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:54:45,719 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:54:46,482 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:54:47,420 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:54:47,627 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:54:47,725 [INFO] Fold 10 [kalman_vgate] — 10 pairs, 29 trades, Sharpe=-4.38
+2026-04-19 13:54:47,726 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:47,726 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:48,382 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:54:49,054 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:54:49,699 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:54:50,348 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:54:50,984 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:54:51,624 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:54:52,213 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:54:52,802 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:54:53,386 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:54:53,970 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:54:54,554 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:54:55,137 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:54:55,284 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:54:55,377 [INFO] Fold 11 [kalman_vgate] — 10 pairs, 33 trades, Sharpe=-2.17
+2026-04-19 13:54:55,377 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:54:55,377 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:54:55,979 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:54:56,591 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:54:57,180 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:54:57,799 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:54:58,427 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:54:59,076 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:54:59,719 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:55:00,374 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:55:00,962 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:55:01,549 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:55:02,211 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:55:02,885 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:55:03,087 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:55:03,204 [INFO] Fold 12 [kalman_vgate] — 10 pairs, 41 trades, Sharpe=-1.19
+2026-04-19 13:55:03,206 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:55:03,206 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:04,181 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:55:04,927 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:55:05,585 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:55:06,395 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:55:07,136 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:55:07,754 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:55:08,423 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:55:09,033 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:55:09,855 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:55:10,475 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:55:11,135 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:55:11,890 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:55:12,103 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:55:12,240 [INFO] Fold 13 [kalman_vgate] — 10 pairs, 51 trades, Sharpe=-1.89
+2026-04-19 13:55:12,241 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman_vgate  universe=50 tickers
+2026-04-19 13:55:12,241 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:13,093 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:55:14,014 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:55:14,748 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:55:15,510 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:55:16,192 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:55:16,833 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:55:17,515 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:55:18,155 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:55:18,817 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:55:19,403 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:55:19,988 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:55:20,570 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:55:20,718 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:55:20,811 [INFO] Fold 14 [kalman_vgate] — 10 pairs, 46 trades, Sharpe=-1.96
+2026-04-19 13:55:20,811 [INFO] Branch 'kalman_vgate' complete: 14 folds, 553 total trades, mean Sharpe=-1.38
+2026-04-19 13:55:20,811 [INFO] 
+============================================================
+2026-04-19 13:55:20,811 [INFO] AGGREGATE RESULTS
+2026-04-19 13:55:20,811 [INFO] ============================================================
+2026-04-19 13:55:20,811 [INFO] [OLS]  folds=14  trades=607  mean_Sharpe=-0.157±0.704  mean_MaxDD=-1.1%
+2026-04-19 13:55:20,811 [INFO] [KALMAN]  folds=14  trades=932  mean_Sharpe=-2.080±1.485  mean_MaxDD=-0.3%
+2026-04-19 13:55:20,811 [INFO] [KALMAN_HMM]  folds=14  trades=508  mean_Sharpe=-1.671±1.412  mean_MaxDD=-0.2%
+2026-04-19 13:55:20,811 [INFO] [OLS_CAPPED]  folds=14  trades=2150  mean_Sharpe=-1.153±0.943  mean_MaxDD=-1.2%
+2026-04-19 13:55:20,812 [INFO] [KALMAN_ADAPTIVE]  folds=14  trades=1088  mean_Sharpe=-1.932±1.338  mean_MaxDD=-0.3%
+2026-04-19 13:55:20,812 [INFO] [KALMAN_VGATE]  folds=14  trades=553  mean_Sharpe=-1.382±1.440  mean_MaxDD=-0.2%
+2026-04-19 13:55:20,813 [INFO] 
+H1 TEST (Kalman vs OLS):  Δ_Sharpe=-1.923  Wilcoxon p=0.0023  [A >= B]
+2026-04-19 13:55:20,813 [INFO] 
+H2 TEST (Kalman+HMM vs Kalman):  MaxDD reduction=-29.6%  Trade freq reduction=45.5%  Δ_Sharpe=0.409  Wilcoxon p=0.1353
+2026-04-19 13:55:20,850 [INFO] Saved WalkForwardResult objects → results/walk_forward_results.pkl
+2026-04-19 13:55:20,850 [INFO] 
+Generating tables…
+2026-04-19 13:55:21,267 [INFO]   Saved table1 → results/tables/table1_ols_vs_kalman.csv
+2026-04-19 13:55:21,267 [INFO]   Saved h1_comparison → results/tables/table1_h1_comparison_stats.csv
+2026-04-19 13:55:21,267 [INFO]   Saved table2 → results/tables/table2_fold_by_fold.csv
+2026-04-19 13:55:21,267 [INFO]   Saved table3 → results/tables/table3_beta_drift_quartile.csv
+2026-04-19 13:55:21,267 [INFO]   Saved table4_regime → results/tables/table4_regime_performance.csv
+2026-04-19 13:55:21,267 [INFO]   Saved table4_regime_long → results/tables/table4_regime_performance_long.csv
+2026-04-19 13:55:21,602 [INFO] 
+TABLE 1 — Pooled OOS Performance:
+         Branch  Ann. Return (%)  Volatility (%)  Sharpe  Sharpe CI Lower (95%)  Sharpe CI Upper (95%)  Sortino  Max Drawdown (%)  Win Rate (%)  N Trades (pooled)  N Folds  Mean Pairs/Fold
+            OLS            -0.20            2.23  -0.080                 -0.832                  0.662   -2.887             -5.79          53.0                607       14             10.0
+         KALMAN            -0.47            0.26  -1.821                 -2.483                 -1.118  -24.605             -3.40          46.7                932       14             10.0
+     KALMAN+HMM            -0.30            0.19  -1.590                 -2.334                 -0.859  -32.999             -2.24          46.5                508       14             10.0
+     OLS+CAPPED            -0.86            2.19  -0.382                 -1.121                  0.371   -3.330             -6.95          45.8               2150       14             10.0
+KALMAN+ADAPTIVE            -0.41            0.25  -1.664                 -2.419                 -0.820  -27.527             -2.92          44.9               1088       14             10.0
+   KALMAN+VGATE            -0.27            0.21  -1.290                 -1.952                 -0.569  -29.297             -1.97          47.4                553       14             10.0
+2026-04-19 13:55:21,610 [INFO] 
+TABLE 2 — Fold-by-Fold Sharpe:
+ fold       test_period  OLS_n_pairs  OLS_n_trades  OLS_sharpe  OLS_max_dd_pct  OLS_ann_return_pct  KALMAN_n_pairs  KALMAN_n_trades  KALMAN_sharpe  KALMAN_max_dd_pct  KALMAN_ann_return_pct  KALMAN+HMM_n_pairs  KALMAN+HMM_n_trades  KALMAN+HMM_sharpe  KALMAN+HMM_max_dd_pct  KALMAN+HMM_ann_return_pct  OLS+CAPPED_n_pairs  OLS+CAPPED_n_trades  OLS+CAPPED_sharpe  OLS+CAPPED_max_dd_pct  OLS+CAPPED_ann_return_pct  KALMAN+ADAPTIVE_n_pairs  KALMAN+ADAPTIVE_n_trades  KALMAN+ADAPTIVE_sharpe  KALMAN+ADAPTIVE_max_dd_pct  KALMAN+ADAPTIVE_ann_return_pct  KALMAN+VGATE_n_pairs  KALMAN+VGATE_n_trades  KALMAN+VGATE_sharpe  KALMAN+VGATE_max_dd_pct  KALMAN+VGATE_ann_return_pct  Sharpe_Delta (Kalman−OLS)
+    1 Dec 2020–Jul 2021           10            35      -0.163           -0.19               -0.04              10               45         -1.195              -0.15                  -0.20                  10                   27             -2.163                  -0.15                      -0.23                  10                  119             -2.025                  -0.28                      -0.52                       10                        52                  -0.749                       -0.14                           -0.12                    10                     22               -0.360                    -0.08                        -0.04                     -1.032
+    2 Apr 2021–Sep 2021           10            41      -1.660           -0.49               -0.82              10               50         -3.245              -0.35                  -0.60                  10                   29             -2.530                  -0.22                      -0.33                  10                  167             -3.058                  -0.76                      -1.52                       10                        55                  -1.137                       -0.32                           -0.33                    10                     30               -2.510                    -0.26                        -0.41                     -1.585
+    3 Jul 2021–Dec 2021           10            39       0.944           -0.26                0.40              10               82         -1.505              -0.18                  -0.29                  10                   36             -0.632                  -0.10                      -0.08                  10                  154             -0.549                  -0.45                      -0.24                       10                        86                  -0.702                       -0.10                           -0.12                    10                     47                0.838                    -0.05                         0.12                     -2.449
+    4 Oct 2021–Mar 2022           10            52      -0.293           -0.40               -0.16              10               85          1.388              -0.13                   0.31                  10                   42              0.840                  -0.09                       0.15                  10                  163             -1.382                  -0.54                      -0.73                       10                       107                   0.750                       -0.18                            0.19                    10                     50                0.399                    -0.17                         0.08                      1.681
+    5 Dec 2021–Jul 2022           10            64       0.901           -0.53                1.24              10               64         -1.394              -0.28                  -0.30                  10                   45             -1.624                  -0.24                      -0.28                  10                  179              0.439                  -0.56                       0.59                       10                        85                  -2.520                       -0.30                           -0.52                    10                     37               -1.621                    -0.25                        -0.30                     -2.295
+    6 Apr 2022–Sep 2022           10            43      -0.245           -1.59               -0.80              10               74         -3.524              -0.66                  -1.30                  10                   46             -3.052                  -0.47                      -0.92                  10                  129             -0.375                  -1.65                      -1.19                       10                        90                  -3.031                       -0.60                           -0.99                    10                     47               -2.961                    -0.49                        -0.96                     -3.279
+2026-04-19 13:55:21,615 [INFO] 
+TABLE 3 — β-Drift Quartile Subgroup:
+ Quartile Drift Rate Range (monthly)  N Folds  Mean Sharpe (OLS)  Mean Sharpe (Kalman)  Sharpe Improvement
+Q1 (slow)              0.0070–0.0088        4             -0.093                -2.550              -2.457
+       Q2              0.0090–0.0095        3             -0.036                -2.383              -2.347
+       Q3              0.0096–0.0107        3             -0.825                -2.801              -1.976
+Q4 (fast)              0.0111–0.0125        4              0.189                -0.843              -1.032
+2026-04-19 13:55:21,615 [INFO] 
+Building regime-conditional performance table…
+2026-04-19 13:55:21,619 [INFO] 
+TABLE 4 — Regime-Conditional Performance:
+          Regime         Branch  N Folds  Mean Sharpe  Mean MaxDD (%)  N Trades
+     COVID shock     Kalman (B)        2       -2.220           -0.25        95
+     COVID shock Adaptive-δ (E)        2       -0.943           -0.23       107
+     COVID shock Kalman+HMM (C)        2       -2.346           -0.18        56
+     COVID shock      VGate (F)        2       -1.435           -0.17        52
+     COVID shock        OLS (A)        2       -0.912           -0.34        76
+     COVID shock    OLS-cap (D)        2       -2.542           -0.52       286
+     QE recovery     Kalman (B)        3       -0.504           -0.20       231
+     QE recovery Adaptive-δ (E)        3       -0.824           -0.19       278
+     QE recovery Kalman+HMM (C)        3       -0.472           -0.15       123
+     QE recovery      VGate (F)        3       -0.128           -0.16       134
+     QE recovery        OLS (A)        3        0.517           -0.40       155
+     QE recovery    OLS-cap (D)        3       -0.497           -0.52       496
+ Rate hike cycle     Kalman (B)        5       -2.505           -0.42       338
+ Rate hike cycle Adaptive-δ (E)        5       -2.568           -0.38       392
+ Rate hike cycle Kalman+HMM (C)        5       -1.946           -0.29       176
+ Rate hike cycle      VGate (F)        5       -1.779           -0.27       196
+ Rate hike cycle        OLS (A)        5        0.014           -1.37       198
+ Rate hike cycle    OLS-cap (D)        5       -0.674           -1.52       701
+AI concentration     Kalman (B)        4       -2.662           -0.30       268
+AI concentration Adaptive-δ (E)        4       -2.463           -0.24       311
+AI concentration Kalman+HMM (C)        4       -1.890           -0.21       153
+AI concentration      VGate (F)        4       -1.802           -0.22       171
+AI concentration        OLS (A)        4       -0.500           -1.56       178
+AI concentration    OLS-cap (D)        4       -1.549           -1.80       667
+2026-04-19 13:55:21,620 [INFO] 
+Computing cost-breakeven analysis…
+2026-04-19 13:55:21,625 [INFO] Breakeven cost for branch 'kalman' vs 'ols': 6.82 bps (one-way)
+2026-04-19 13:55:21,625 [INFO] Breakeven cost for branch 'kalman_hmm' vs 'ols': 6.78 bps (one-way)
+2026-04-19 13:55:21,625 [INFO] Breakeven cost for branch 'ols_capped' vs 'ols': 6.85 bps (one-way)
+2026-04-19 13:55:21,625 [INFO] Breakeven cost for branch 'kalman_adaptive' vs 'ols': 6.87 bps (one-way)
+2026-04-19 13:55:21,625 [INFO] Breakeven cost for branch 'kalman_vgate' vs 'ols': 6.82 bps (one-way)
+2026-04-19 13:55:21,626 [INFO] 
+Sharpe vs cost:
+one_way_cost_bps       0        1        2        3        5       7        10        15
+branch                                                                                  
+ols                5.3528   4.5766   3.8004   3.0242   1.4719 -0.0805  -2.4090   -6.2899
+kalman            70.4248  60.1040  49.7832  39.4624  18.8208 -1.8208 -32.7832  -84.3872
+kalman_hmm        52.7674  45.0021  37.2368  29.4715  13.9409 -1.5897 -24.8856  -63.7121
+ols_capped        19.2856  16.4760  13.6663  10.8567   5.2374 -0.3819  -8.8109  -22.8592
+kalman_adaptive   86.9559  74.2959  61.6359  48.9759  23.6558 -1.6642 -39.6443 -102.9444
+kalman_vgate      51.5875  44.0335  36.4796  28.9256  13.8177 -1.2901 -23.9520  -61.7217
+2026-04-19 13:55:21,626 [INFO] 
+Breakeven costs (bps): {'kalman': 6.82, 'kalman_hmm': 6.78, 'ols_capped': 6.85, 'kalman_adaptive': 6.87, 'kalman_vgate': 6.82}
+2026-04-19 13:55:21,626 [INFO] 
+Running Kalman δ sensitivity analysis…
+2026-04-19 13:55:21,626 [INFO] Sensitivity run: δ=1e-5 (slow)
+2026-04-19 13:55:21,627 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:55:21,627 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:55:21,627 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:22,309 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:55:22,967 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:55:23,594 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:55:24,295 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:55:25,154 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:55:25,812 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:55:26,476 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:55:27,199 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:55:27,851 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:55:28,652 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:55:29,430 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:55:30,079 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:55:30,246 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:55:30,332 [INFO] Fold 1 [kalman] — 10 pairs, 36 trades, Sharpe=0.30
+2026-04-19 13:55:30,333 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:55:30,333 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:30,959 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:55:31,600 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:55:32,270 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:55:32,948 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:55:33,578 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:55:34,245 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:55:35,054 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:55:35,835 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:55:36,637 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:55:37,617 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:55:38,410 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:55:39,095 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:55:39,254 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:55:39,345 [INFO] Fold 2 [kalman] — 10 pairs, 45 trades, Sharpe=-2.97
+2026-04-19 13:55:39,346 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:55:39,346 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:39,995 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:55:40,643 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:55:41,309 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:55:41,931 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:55:42,708 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:55:43,354 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:55:44,021 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:55:44,619 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:55:45,257 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:55:45,870 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:55:46,498 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:55:47,123 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:55:47,284 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:55:47,367 [INFO] Fold 3 [kalman] — 10 pairs, 60 trades, Sharpe=-0.61
+2026-04-19 13:55:47,368 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman  universe=50 tickers
+2026-04-19 13:55:47,368 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:48,018 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:55:48,744 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:55:49,404 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:55:50,088 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:55:50,960 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:55:51,783 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:55:52,429 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:55:53,037 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:55:53,644 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:55:54,280 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:55:54,989 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:55:55,596 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:55:55,755 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:55:55,839 [INFO] Fold 4 [kalman] — 10 pairs, 74 trades, Sharpe=-1.47
+2026-04-19 13:55:55,840 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:55:55,840 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:55:56,444 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:55:57,046 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:55:57,703 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:55:58,402 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:55:59,286 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:56:00,030 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:56:00,686 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:56:01,326 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:56:01,983 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:56:02,616 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:56:03,230 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:56:03,842 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:56:03,995 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:56:04,079 [INFO] Fold 5 [kalman] — 10 pairs, 53 trades, Sharpe=0.11
+2026-04-19 13:56:04,080 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:56:04,080 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:04,692 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:56:05,312 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:56:05,928 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:56:06,542 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:56:07,165 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:56:07,777 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:56:08,386 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:56:09,001 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:56:09,614 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:56:10,227 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:56:10,840 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:56:11,463 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:56:11,616 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:56:11,702 [INFO] Fold 6 [kalman] — 10 pairs, 58 trades, Sharpe=-2.17
+2026-04-19 13:56:11,702 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:56:11,702 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:12,316 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:56:12,929 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:56:13,541 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:56:14,163 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:56:14,774 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:56:15,398 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:56:16,010 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:56:16,618 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:56:17,228 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:56:17,842 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:56:18,465 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:56:19,085 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:56:19,248 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:56:19,335 [INFO] Fold 7 [kalman] — 10 pairs, 58 trades, Sharpe=-0.14
+2026-04-19 13:56:19,336 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman  universe=50 tickers
+2026-04-19 13:56:19,336 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:19,950 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:56:20,564 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:56:21,177 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:56:21,790 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:56:22,402 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:56:23,017 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:56:23,642 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:56:24,287 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:56:24,876 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:56:25,463 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:56:26,050 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:56:26,636 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:56:26,785 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:56:26,867 [INFO] Fold 8 [kalman] — 10 pairs, 56 trades, Sharpe=-3.03
+2026-04-19 13:56:26,867 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman  universe=50 tickers
+2026-04-19 13:56:26,868 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:27,454 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:56:28,043 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:56:28,633 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:56:29,218 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:56:29,802 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:56:30,384 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:56:30,966 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:56:31,545 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:56:32,128 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:56:32,709 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:56:33,332 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:56:33,988 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:56:34,146 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:56:34,237 [INFO] Fold 9 [kalman] — 10 pairs, 46 trades, Sharpe=-1.20
+2026-04-19 13:56:34,238 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman  universe=50 tickers
+2026-04-19 13:56:34,238 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:34,921 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:56:35,547 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:56:36,157 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:56:36,784 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:56:37,395 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:56:38,009 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:56:38,623 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:56:39,238 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:56:39,853 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:56:40,466 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:56:41,092 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:56:41,707 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:56:41,860 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:56:41,945 [INFO] Fold 10 [kalman] — 10 pairs, 45 trades, Sharpe=-3.10
+2026-04-19 13:56:41,946 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman  universe=50 tickers
+2026-04-19 13:56:41,946 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:42,562 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:56:43,176 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:56:43,792 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:56:44,407 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:56:45,034 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:56:45,644 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:56:46,260 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:56:46,872 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:56:47,487 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:56:48,102 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:56:48,715 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:56:49,341 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:56:49,494 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:56:49,578 [INFO] Fold 11 [kalman] — 10 pairs, 47 trades, Sharpe=-1.80
+2026-04-19 13:56:49,579 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman  universe=50 tickers
+2026-04-19 13:56:49,579 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:50,276 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:56:50,889 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:56:51,503 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:56:52,118 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:56:52,732 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:56:53,358 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:56:53,972 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:56:54,591 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:56:55,202 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:56:55,808 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:56:56,431 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:56:57,047 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:56:57,198 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:56:57,283 [INFO] Fold 12 [kalman] — 10 pairs, 53 trades, Sharpe=-0.57
+2026-04-19 13:56:57,284 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman  universe=50 tickers
+2026-04-19 13:56:57,284 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:56:57,892 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:56:58,507 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:56:59,118 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:56:59,732 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:57:00,344 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:57:00,956 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:57:01,568 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:57:02,179 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:57:02,803 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:57:03,416 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:57:04,027 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:57:04,636 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:57:04,788 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:57:04,873 [INFO] Fold 13 [kalman] — 10 pairs, 50 trades, Sharpe=-0.78
+2026-04-19 13:57:04,874 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman  universe=50 tickers
+2026-04-19 13:57:04,874 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:05,494 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:57:06,110 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:57:06,743 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:57:07,521 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:57:08,140 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:57:08,756 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:57:09,372 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:57:09,987 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:57:10,605 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:57:11,228 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:57:11,913 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:57:12,537 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:57:12,691 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:57:12,776 [INFO] Fold 14 [kalman] — 10 pairs, 52 trades, Sharpe=-0.97
+2026-04-19 13:57:12,776 [INFO] Branch 'kalman' complete: 14 folds, 733 total trades, mean Sharpe=-1.32
+2026-04-19 13:57:12,776 [INFO] Sensitivity run: δ=1e-4 (default)
+2026-04-19 13:57:12,776 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:57:12,777 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:57:12,777 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:13,396 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:57:14,032 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:57:14,737 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:57:15,379 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:57:15,944 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:57:16,527 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:57:17,115 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:57:17,696 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:57:18,296 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:57:18,874 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:57:19,449 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:57:20,032 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:57:20,177 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:57:20,257 [INFO] Fold 1 [kalman] — 10 pairs, 45 trades, Sharpe=-1.19
+2026-04-19 13:57:20,257 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:57:20,257 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:20,834 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:57:21,413 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:57:22,010 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:57:22,585 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:57:23,160 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:57:23,735 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:57:24,318 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:57:24,902 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:57:25,488 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:57:26,111 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:57:26,722 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:57:27,342 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:57:27,507 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:57:27,594 [INFO] Fold 2 [kalman] — 10 pairs, 50 trades, Sharpe=-3.24
+2026-04-19 13:57:27,594 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:57:27,594 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:28,216 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:57:28,831 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:57:29,448 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:57:30,072 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:57:30,709 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:57:31,331 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:57:31,954 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:57:32,581 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:57:33,283 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:57:33,921 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:57:34,545 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:57:35,175 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:57:35,330 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:57:35,415 [INFO] Fold 3 [kalman] — 10 pairs, 82 trades, Sharpe=-1.50
+2026-04-19 13:57:35,416 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman  universe=50 tickers
+2026-04-19 13:57:35,416 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:36,036 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:57:36,672 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:57:37,288 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:57:37,900 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:57:38,516 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:57:39,133 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:57:39,755 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:57:40,386 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:57:41,014 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:57:41,626 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:57:42,242 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:57:42,856 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:57:43,019 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:57:43,132 [INFO] Fold 4 [kalman] — 10 pairs, 85 trades, Sharpe=1.39
+2026-04-19 13:57:43,133 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:57:43,133 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:43,794 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:57:44,410 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:57:45,040 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:57:45,656 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:57:46,270 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:57:46,884 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:57:47,498 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:57:48,115 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:57:48,729 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:57:49,354 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:57:49,968 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:57:50,583 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:57:50,737 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:57:50,823 [INFO] Fold 5 [kalman] — 10 pairs, 64 trades, Sharpe=-1.39
+2026-04-19 13:57:50,823 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:57:50,823 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:51,439 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:57:52,057 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:57:52,673 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:57:53,303 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:57:53,917 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:57:54,531 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:57:55,147 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:57:55,763 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:57:56,376 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:57:56,991 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:57:57,605 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:57:58,220 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:57:58,372 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:57:58,458 [INFO] Fold 6 [kalman] — 10 pairs, 74 trades, Sharpe=-3.52
+2026-04-19 13:57:58,459 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:57:58,459 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:57:59,074 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:57:59,702 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:58:00,322 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:58:00,940 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:58:01,554 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:58:02,171 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:58:02,786 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:58:03,403 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:58:04,032 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:58:04,649 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:58:05,262 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:58:05,876 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:58:06,031 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:58:06,254 [INFO] Fold 7 [kalman] — 10 pairs, 85 trades, Sharpe=-0.28
+2026-04-19 13:58:06,255 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman  universe=50 tickers
+2026-04-19 13:58:06,255 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:06,869 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:58:07,483 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:08,100 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:08,720 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:58:09,352 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:58:09,973 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:58:10,590 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:58:11,209 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:58:11,826 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:58:12,447 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:58:13,065 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:58:13,696 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:58:13,849 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 13:58:13,935 [INFO] Fold 8 [kalman] — 10 pairs, 71 trades, Sharpe=-3.52
+2026-04-19 13:58:13,936 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman  universe=50 tickers
+2026-04-19 13:58:13,936 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:14,554 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:15,177 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:58:15,793 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 13:58:16,488 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:58:17,106 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:58:17,728 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 13:58:18,346 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 13:58:18,963 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:58:19,600 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 13:58:20,215 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 13:58:20,832 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 13:58:21,449 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 13:58:21,603 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 13:58:21,688 [INFO] Fold 9 [kalman] — 10 pairs, 55 trades, Sharpe=-2.04
+2026-04-19 13:58:21,688 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman  universe=50 tickers
+2026-04-19 13:58:21,688 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:22,308 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:58:22,928 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:58:23,555 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:58:24,175 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:58:24,790 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:58:25,408 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:58:26,022 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:58:26,638 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:58:27,253 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:58:27,885 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:58:28,500 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:58:29,115 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:58:29,270 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 13:58:29,354 [INFO] Fold 10 [kalman] — 10 pairs, 53 trades, Sharpe=-3.16
+2026-04-19 13:58:29,355 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman  universe=50 tickers
+2026-04-19 13:58:29,355 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:29,974 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:30,592 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:58:31,210 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:58:31,835 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:58:32,448 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:58:33,065 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:58:33,690 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:58:34,303 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:58:34,915 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:58:35,527 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:58:36,159 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:58:36,773 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:58:36,927 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 13:58:37,013 [INFO] Fold 11 [kalman] — 10 pairs, 60 trades, Sharpe=-4.72
+2026-04-19 13:58:37,013 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman  universe=50 tickers
+2026-04-19 13:58:37,013 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:37,634 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:38,248 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:58:38,863 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:58:39,480 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:58:40,092 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:58:40,709 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:58:41,363 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:58:41,979 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:58:42,594 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 13:58:43,209 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:58:43,840 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 13:58:44,457 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:58:44,610 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 13:58:44,694 [INFO] Fold 12 [kalman] — 10 pairs, 65 trades, Sharpe=-1.63
+2026-04-19 13:58:44,696 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman  universe=50 tickers
+2026-04-19 13:58:44,696 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:45,317 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:58:45,938 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:58:46,557 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:58:47,176 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:58:47,794 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:58:48,411 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:58:49,028 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:58:49,646 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 13:58:50,278 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:58:50,891 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:58:51,481 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 13:58:52,075 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:58:52,223 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 13:58:52,306 [INFO] Fold 13 [kalman] — 10 pairs, 77 trades, Sharpe=-2.43
+2026-04-19 13:58:52,307 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman  universe=50 tickers
+2026-04-19 13:58:52,307 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:58:52,901 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:53,491 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:58:54,079 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:58:54,671 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:58:55,273 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:58:55,864 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:58:56,453 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:58:57,042 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:58:57,717 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:58:58,327 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:58:58,942 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 13:58:59,559 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:58:59,713 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 13:58:59,798 [INFO] Fold 14 [kalman] — 10 pairs, 66 trades, Sharpe=-1.86
+2026-04-19 13:58:59,798 [INFO] Branch 'kalman' complete: 14 folds, 932 total trades, mean Sharpe=-2.08
+2026-04-19 13:58:59,798 [INFO] Sensitivity run: δ=1e-3 (fast)
+2026-04-19 13:58:59,798 [INFO] Generated 14 walk-forward folds.
+2026-04-19 13:58:59,799 [INFO] Fold 1 [2020-01-02 → 2020-12-30 | OOS: 2020-12-31 → 2021-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:58:59,799 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:00,421 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:59:01,057 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:59:01,678 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:59:02,303 [INFO]   … 400/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:59:02,929 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:59:03,552 [INFO]   … 600/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:59:04,171 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:59:04,788 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:59:05,430 [INFO]   … 900/1225 pairs tested, 12 cointegrated so far
+2026-04-19 13:59:06,054 [INFO]   … 1000/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:59:06,672 [INFO]   … 1100/1225 pairs tested, 16 cointegrated so far
+2026-04-19 13:59:07,296 [INFO]   … 1200/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:59:07,452 [INFO] Scan complete: 17/1225 pairs cointegrated.
+2026-04-19 13:59:07,536 [INFO] Fold 1 [kalman] — 10 pairs, 53 trades, Sharpe=-0.76
+2026-04-19 13:59:07,537 [INFO] Fold 2 [2020-04-02 → 2021-04-01 | OOS: 2021-04-05 → 2021-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:59:07,537 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:08,156 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:59:08,775 [INFO]   … 200/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:59:09,405 [INFO]   … 300/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:59:10,023 [INFO]   … 400/1225 pairs tested, 26 cointegrated so far
+2026-04-19 13:59:10,636 [INFO]   … 500/1225 pairs tested, 61 cointegrated so far
+2026-04-19 13:59:11,255 [INFO]   … 600/1225 pairs tested, 65 cointegrated so far
+2026-04-19 13:59:11,873 [INFO]   … 700/1225 pairs tested, 70 cointegrated so far
+2026-04-19 13:59:12,491 [INFO]   … 800/1225 pairs tested, 81 cointegrated so far
+2026-04-19 13:59:13,106 [INFO]   … 900/1225 pairs tested, 82 cointegrated so far
+2026-04-19 13:59:13,737 [INFO]   … 1000/1225 pairs tested, 93 cointegrated so far
+2026-04-19 13:59:14,354 [INFO]   … 1100/1225 pairs tested, 109 cointegrated so far
+2026-04-19 13:59:14,970 [INFO]   … 1200/1225 pairs tested, 120 cointegrated so far
+2026-04-19 13:59:15,126 [INFO] Scan complete: 123/1225 pairs cointegrated.
+2026-04-19 13:59:15,211 [INFO] Fold 2 [kalman] — 10 pairs, 55 trades, Sharpe=-1.14
+2026-04-19 13:59:15,212 [INFO] Fold 3 [2020-07-02 → 2021-07-01 | OOS: 2021-07-02 → 2021-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:59:15,212 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:15,829 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:59:16,446 [INFO]   … 200/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:59:17,061 [INFO]   … 300/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:59:17,688 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:59:18,301 [INFO]   … 500/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:59:18,916 [INFO]   … 600/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:59:19,532 [INFO]   … 700/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:59:20,147 [INFO]   … 800/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:59:20,761 [INFO]   … 900/1225 pairs tested, 48 cointegrated so far
+2026-04-19 13:59:21,376 [INFO]   … 1000/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:59:21,988 [INFO]   … 1100/1225 pairs tested, 51 cointegrated so far
+2026-04-19 13:59:22,602 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:59:22,755 [INFO] Scan complete: 55/1225 pairs cointegrated.
+2026-04-19 13:59:22,840 [INFO] Fold 3 [kalman] — 10 pairs, 89 trades, Sharpe=-0.65
+2026-04-19 13:59:22,841 [INFO] Fold 4 [2020-10-01 → 2021-09-30 | OOS: 2021-10-01 → 2022-03-31] branch=kalman  universe=50 tickers
+2026-04-19 13:59:22,841 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:23,476 [INFO]   … 100/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:59:24,094 [INFO]   … 200/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:59:24,711 [INFO]   … 300/1225 pairs tested, 22 cointegrated so far
+2026-04-19 13:59:25,328 [INFO]   … 400/1225 pairs tested, 24 cointegrated so far
+2026-04-19 13:59:25,946 [INFO]   … 500/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:59:26,566 [INFO]   … 600/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:59:27,181 [INFO]   … 700/1225 pairs tested, 33 cointegrated so far
+2026-04-19 13:59:27,799 [INFO]   … 800/1225 pairs tested, 35 cointegrated so far
+2026-04-19 13:59:28,430 [INFO]   … 900/1225 pairs tested, 39 cointegrated so far
+2026-04-19 13:59:29,048 [INFO]   … 1000/1225 pairs tested, 44 cointegrated so far
+2026-04-19 13:59:29,663 [INFO]   … 1100/1225 pairs tested, 45 cointegrated so far
+2026-04-19 13:59:30,281 [INFO]   … 1200/1225 pairs tested, 52 cointegrated so far
+2026-04-19 13:59:30,435 [INFO] Scan complete: 52/1225 pairs cointegrated.
+2026-04-19 13:59:30,521 [INFO] Fold 4 [kalman] — 10 pairs, 107 trades, Sharpe=0.24
+2026-04-19 13:59:30,522 [INFO] Fold 5 [2020-12-31 → 2021-12-30 | OOS: 2021-12-31 → 2022-07-01] branch=kalman  universe=50 tickers
+2026-04-19 13:59:30,522 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:31,145 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:59:31,761 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:59:32,438 [INFO]   … 300/1225 pairs tested, 6 cointegrated so far
+2026-04-19 13:59:33,028 [INFO]   … 400/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:59:33,619 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:59:34,211 [INFO]   … 600/1225 pairs tested, 14 cointegrated so far
+2026-04-19 13:59:34,880 [INFO]   … 700/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:59:35,532 [INFO]   … 800/1225 pairs tested, 25 cointegrated so far
+2026-04-19 13:59:36,248 [INFO]   … 900/1225 pairs tested, 47 cointegrated so far
+2026-04-19 13:59:37,132 [INFO]   … 1000/1225 pairs tested, 53 cointegrated so far
+2026-04-19 13:59:37,944 [INFO]   … 1100/1225 pairs tested, 54 cointegrated so far
+2026-04-19 13:59:38,603 [INFO]   … 1200/1225 pairs tested, 59 cointegrated so far
+2026-04-19 13:59:38,767 [INFO] Scan complete: 61/1225 pairs cointegrated.
+2026-04-19 13:59:38,854 [INFO] Fold 5 [kalman] — 10 pairs, 88 trades, Sharpe=-2.19
+2026-04-19 13:59:38,855 [INFO] Fold 6 [2021-04-05 → 2022-03-31 | OOS: 2022-04-01 → 2022-09-30] branch=kalman  universe=50 tickers
+2026-04-19 13:59:38,856 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:39,738 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:59:40,508 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 13:59:41,173 [INFO]   … 300/1225 pairs tested, 10 cointegrated so far
+2026-04-19 13:59:41,836 [INFO]   … 400/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:59:42,514 [INFO]   … 500/1225 pairs tested, 13 cointegrated so far
+2026-04-19 13:59:43,254 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:59:43,880 [INFO]   … 700/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:59:44,494 [INFO]   … 800/1225 pairs tested, 20 cointegrated so far
+2026-04-19 13:59:45,239 [INFO]   … 900/1225 pairs tested, 32 cointegrated so far
+2026-04-19 13:59:46,177 [INFO]   … 1000/1225 pairs tested, 46 cointegrated so far
+2026-04-19 13:59:46,996 [INFO]   … 1100/1225 pairs tested, 50 cointegrated so far
+2026-04-19 13:59:47,746 [INFO]   … 1200/1225 pairs tested, 55 cointegrated so far
+2026-04-19 13:59:47,952 [INFO] Scan complete: 56/1225 pairs cointegrated.
+2026-04-19 13:59:48,038 [INFO] Fold 6 [kalman] — 10 pairs, 93 trades, Sharpe=-3.18
+2026-04-19 13:59:48,039 [INFO] Fold 7 [2021-07-02 → 2022-07-01 | OOS: 2022-07-05 → 2022-12-30] branch=kalman  universe=50 tickers
+2026-04-19 13:59:48,039 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:48,809 [INFO]   … 100/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:59:49,471 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:59:50,174 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 13:59:50,822 [INFO]   … 400/1225 pairs tested, 5 cointegrated so far
+2026-04-19 13:59:51,547 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 13:59:52,221 [INFO]   … 600/1225 pairs tested, 9 cointegrated so far
+2026-04-19 13:59:52,878 [INFO]   … 700/1225 pairs tested, 11 cointegrated so far
+2026-04-19 13:59:53,492 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 13:59:54,111 [INFO]   … 900/1225 pairs tested, 17 cointegrated so far
+2026-04-19 13:59:54,730 [INFO]   … 1000/1225 pairs tested, 30 cointegrated so far
+2026-04-19 13:59:55,352 [INFO]   … 1100/1225 pairs tested, 31 cointegrated so far
+2026-04-19 13:59:55,995 [INFO]   … 1200/1225 pairs tested, 34 cointegrated so far
+2026-04-19 13:59:56,154 [INFO] Scan complete: 35/1225 pairs cointegrated.
+2026-04-19 13:59:56,240 [INFO] Fold 7 [kalman] — 10 pairs, 97 trades, Sharpe=-1.46
+2026-04-19 13:59:56,241 [INFO] Fold 8 [2021-10-01 → 2022-09-30 | OOS: 2022-10-03 → 2023-04-03] branch=kalman  universe=50 tickers
+2026-04-19 13:59:56,241 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 13:59:56,863 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 13:59:57,484 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:59:58,122 [INFO]   … 300/1225 pairs tested, 1 cointegrated so far
+2026-04-19 13:59:58,748 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 13:59:59,368 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 14:00:00,007 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 14:00:00,701 [INFO]   … 700/1225 pairs tested, 7 cointegrated so far
+2026-04-19 14:00:01,327 [INFO]   … 800/1225 pairs tested, 9 cointegrated so far
+2026-04-19 14:00:01,952 [INFO]   … 900/1225 pairs tested, 10 cointegrated so far
+2026-04-19 14:00:02,579 [INFO]   … 1000/1225 pairs tested, 12 cointegrated so far
+2026-04-19 14:00:03,204 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 14:00:03,832 [INFO]   … 1200/1225 pairs tested, 15 cointegrated so far
+2026-04-19 14:00:03,986 [INFO] Scan complete: 15/1225 pairs cointegrated.
+2026-04-19 14:00:04,073 [INFO] Fold 8 [kalman] — 10 pairs, 85 trades, Sharpe=-3.37
+2026-04-19 14:00:04,074 [INFO] Fold 9 [2021-12-31 → 2022-12-30 | OOS: 2023-01-03 → 2023-07-05] branch=kalman  universe=50 tickers
+2026-04-19 14:00:04,074 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 14:00:04,711 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 14:00:05,337 [INFO]   … 200/1225 pairs tested, 25 cointegrated so far
+2026-04-19 14:00:05,959 [INFO]   … 300/1225 pairs tested, 27 cointegrated so far
+2026-04-19 14:00:06,587 [INFO]   … 400/1225 pairs tested, 33 cointegrated so far
+2026-04-19 14:00:07,207 [INFO]   … 500/1225 pairs tested, 35 cointegrated so far
+2026-04-19 14:00:07,829 [INFO]   … 600/1225 pairs tested, 36 cointegrated so far
+2026-04-19 14:00:08,465 [INFO]   … 700/1225 pairs tested, 56 cointegrated so far
+2026-04-19 14:00:09,105 [INFO]   … 800/1225 pairs tested, 67 cointegrated so far
+2026-04-19 14:00:09,727 [INFO]   … 900/1225 pairs tested, 67 cointegrated so far
+2026-04-19 14:00:10,347 [INFO]   … 1000/1225 pairs tested, 72 cointegrated so far
+2026-04-19 14:00:10,965 [INFO]   … 1100/1225 pairs tested, 78 cointegrated so far
+2026-04-19 14:00:11,587 [INFO]   … 1200/1225 pairs tested, 90 cointegrated so far
+2026-04-19 14:00:11,747 [INFO] Scan complete: 91/1225 pairs cointegrated.
+2026-04-19 14:00:11,847 [INFO] Fold 9 [kalman] — 10 pairs, 62 trades, Sharpe=-3.42
+2026-04-19 14:00:11,848 [INFO] Fold 10 [2022-04-01 → 2023-04-03 | OOS: 2023-04-04 → 2023-10-03] branch=kalman  universe=50 tickers
+2026-04-19 14:00:11,848 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 14:00:12,487 [INFO]   … 100/1225 pairs tested, 0 cointegrated so far
+2026-04-19 14:00:13,112 [INFO]   … 200/1225 pairs tested, 7 cointegrated so far
+2026-04-19 14:00:13,738 [INFO]   … 300/1225 pairs tested, 12 cointegrated so far
+2026-04-19 14:00:14,359 [INFO]   … 400/1225 pairs tested, 15 cointegrated so far
+2026-04-19 14:00:14,982 [INFO]   … 500/1225 pairs tested, 16 cointegrated so far
+2026-04-19 14:00:15,558 [INFO]   … 600/1225 pairs tested, 18 cointegrated so far
+2026-04-19 14:00:16,101 [INFO]   … 700/1225 pairs tested, 20 cointegrated so far
+2026-04-19 14:00:16,663 [INFO]   … 800/1225 pairs tested, 29 cointegrated so far
+2026-04-19 14:00:17,249 [INFO]   … 900/1225 pairs tested, 29 cointegrated so far
+2026-04-19 14:00:17,791 [INFO]   … 1000/1225 pairs tested, 34 cointegrated so far
+2026-04-19 14:00:18,328 [INFO]   … 1100/1225 pairs tested, 39 cointegrated so far
+2026-04-19 14:00:18,867 [INFO]   … 1200/1225 pairs tested, 45 cointegrated so far
+2026-04-19 14:00:19,001 [INFO] Scan complete: 45/1225 pairs cointegrated.
+2026-04-19 14:00:19,075 [INFO] Fold 10 [kalman] — 10 pairs, 69 trades, Sharpe=-1.80
+2026-04-19 14:00:19,076 [INFO] Fold 11 [2022-07-05 → 2023-07-05 | OOS: 2023-07-06 → 2024-01-03] branch=kalman  universe=50 tickers
+2026-04-19 14:00:19,076 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 14:00:19,618 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 14:00:20,158 [INFO]   … 200/1225 pairs tested, 2 cointegrated so far
+2026-04-19 14:00:20,699 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 14:00:21,253 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 14:00:21,793 [INFO]   … 500/1225 pairs tested, 6 cointegrated so far
+2026-04-19 14:00:22,331 [INFO]   … 600/1225 pairs tested, 6 cointegrated so far
+2026-04-19 14:00:22,874 [INFO]   … 700/1225 pairs tested, 9 cointegrated so far
+2026-04-19 14:00:23,420 [INFO]   … 800/1225 pairs tested, 11 cointegrated so far
+2026-04-19 14:00:23,958 [INFO]   … 900/1225 pairs tested, 11 cointegrated so far
+2026-04-19 14:00:24,498 [INFO]   … 1000/1225 pairs tested, 11 cointegrated so far
+2026-04-19 14:00:25,038 [INFO]   … 1100/1225 pairs tested, 12 cointegrated so far
+2026-04-19 14:00:25,575 [INFO]   … 1200/1225 pairs tested, 14 cointegrated so far
+2026-04-19 14:00:25,709 [INFO] Scan complete: 18/1225 pairs cointegrated.
+2026-04-19 14:00:25,783 [INFO] Fold 11 [kalman] — 10 pairs, 68 trades, Sharpe=-4.21
+2026-04-19 14:00:25,784 [INFO] Fold 12 [2022-10-03 → 2023-10-03 | OOS: 2023-10-04 → 2024-04-04] branch=kalman  universe=50 tickers
+2026-04-19 14:00:25,784 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 14:00:26,341 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 14:00:26,879 [INFO]   … 200/1225 pairs tested, 3 cointegrated so far
+2026-04-19 14:00:27,424 [INFO]   … 300/1225 pairs tested, 4 cointegrated so far
+2026-04-19 14:00:27,967 [INFO]   … 400/1225 pairs tested, 4 cointegrated so far
+2026-04-19 14:00:28,506 [INFO]   … 500/1225 pairs tested, 7 cointegrated so far
+2026-04-19 14:00:29,043 [INFO]   … 600/1225 pairs tested, 8 cointegrated so far
+2026-04-19 14:00:29,584 [INFO]   … 700/1225 pairs tested, 14 cointegrated so far
+2026-04-19 14:00:30,126 [INFO]   … 800/1225 pairs tested, 15 cointegrated so far
+2026-04-19 14:00:30,665 [INFO]   … 900/1225 pairs tested, 18 cointegrated so far
+2026-04-19 14:00:31,225 [INFO]   … 1000/1225 pairs tested, 20 cointegrated so far
+2026-04-19 14:00:31,767 [INFO]   … 1100/1225 pairs tested, 29 cointegrated so far
+2026-04-19 14:00:32,304 [INFO]   … 1200/1225 pairs tested, 32 cointegrated so far
+2026-04-19 14:00:32,438 [INFO] Scan complete: 32/1225 pairs cointegrated.
+2026-04-19 14:00:32,512 [INFO] Fold 12 [kalman] — 10 pairs, 80 trades, Sharpe=-0.45
+2026-04-19 14:00:32,513 [INFO] Fold 13 [2023-01-03 → 2024-01-03 | OOS: 2024-01-04 → 2024-07-05] branch=kalman  universe=50 tickers
+2026-04-19 14:00:32,513 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 14:00:33,056 [INFO]   … 100/1225 pairs tested, 6 cointegrated so far
+2026-04-19 14:00:33,609 [INFO]   … 200/1225 pairs tested, 9 cointegrated so far
+2026-04-19 14:00:34,156 [INFO]   … 300/1225 pairs tested, 9 cointegrated so far
+2026-04-19 14:00:34,706 [INFO]   … 400/1225 pairs tested, 9 cointegrated so far
+2026-04-19 14:00:35,268 [INFO]   … 500/1225 pairs tested, 12 cointegrated so far
+2026-04-19 14:00:35,816 [INFO]   … 600/1225 pairs tested, 15 cointegrated so far
+2026-04-19 14:00:36,364 [INFO]   … 700/1225 pairs tested, 19 cointegrated so far
+2026-04-19 14:00:36,909 [INFO]   … 800/1225 pairs tested, 19 cointegrated so far
+2026-04-19 14:00:37,454 [INFO]   … 900/1225 pairs tested, 22 cointegrated so far
+2026-04-19 14:00:38,000 [INFO]   … 1000/1225 pairs tested, 23 cointegrated so far
+2026-04-19 14:00:38,544 [INFO]   … 1100/1225 pairs tested, 23 cointegrated so far
+2026-04-19 14:00:39,086 [INFO]   … 1200/1225 pairs tested, 26 cointegrated so far
+2026-04-19 14:00:39,221 [INFO] Scan complete: 29/1225 pairs cointegrated.
+2026-04-19 14:00:39,312 [INFO] Fold 13 [kalman] — 10 pairs, 98 trades, Sharpe=-3.20
+2026-04-19 14:00:39,313 [INFO] Fold 14 [2023-04-04 → 2024-04-04 | OOS: 2024-04-05 → 2024-10-03] branch=kalman  universe=50 tickers
+2026-04-19 14:00:39,313 [INFO] Testing 1225 pairs for cointegration…
+2026-04-19 14:00:39,859 [INFO]   … 100/1225 pairs tested, 1 cointegrated so far
+2026-04-19 14:00:40,400 [INFO]   … 200/1225 pairs tested, 1 cointegrated so far
+2026-04-19 14:00:40,946 [INFO]   … 300/1225 pairs tested, 2 cointegrated so far
+2026-04-19 14:00:41,489 [INFO]   … 400/1225 pairs tested, 2 cointegrated so far
+2026-04-19 14:00:42,032 [INFO]   … 500/1225 pairs tested, 5 cointegrated so far
+2026-04-19 14:00:42,570 [INFO]   … 600/1225 pairs tested, 5 cointegrated so far
+2026-04-19 14:00:43,111 [INFO]   … 700/1225 pairs tested, 5 cointegrated so far
+2026-04-19 14:00:43,664 [INFO]   … 800/1225 pairs tested, 6 cointegrated so far
+2026-04-19 14:00:44,202 [INFO]   … 900/1225 pairs tested, 7 cointegrated so far
+2026-04-19 14:00:44,737 [INFO]   … 1000/1225 pairs tested, 7 cointegrated so far
+2026-04-19 14:00:45,273 [INFO]   … 1100/1225 pairs tested, 8 cointegrated so far
+2026-04-19 14:00:45,807 [INFO]   … 1200/1225 pairs tested, 10 cointegrated so far
+2026-04-19 14:00:45,943 [INFO] Scan complete: 10/1225 pairs cointegrated.
+2026-04-19 14:00:46,017 [INFO] Fold 14 [kalman] — 10 pairs, 76 trades, Sharpe=-3.88
+2026-04-19 14:00:46,017 [INFO] Branch 'kalman' complete: 14 folds, 1120 total trades, mean Sharpe=-2.10
+2026-04-19 14:00:46,185 [INFO] Saved δ sensitivity table → results/tables/appendix_b_delta_sensitivity.csv
+2026-04-19 14:00:46,185 [INFO]   Saved δ sensitivity table → results/tables/appendix_b_delta_sensitivity.csv
+2026-04-19 14:00:46,186 [INFO] 
+DELTA SENSITIVITY:
+       δ Setting  Ann. Return (%)  Sharpe    Sharpe 95% CI  Sortino  Max Drawdown (%)  N Trades (pooled)  N Folds
+   δ=1e-5 (slow)            -0.36  -1.223 [-1.955, -0.519]  -22.062             -2.63                733       14
+δ=1e-4 (default)            -0.47  -1.821 [-2.483, -1.118]  -24.605             -3.40                932       14
+   δ=1e-3 (fast)            -0.44  -1.834 [-2.604, -1.017]  -27.918             -3.15               1120       14
+2026-04-19 14:00:46,186 [INFO] 
+Generating figures…
+2026-04-19 14:00:48,255 [INFO]   Saved figure1_equity_curves.html → results/figures/figure1_equity_curves.html
+2026-04-19 14:00:48,255 [INFO]   Saved figure1b_drawdown.html → results/figures/figure1b_drawdown.html
+2026-04-19 14:00:48,255 [INFO]   Saved figure2_bootstrap_sharpe.html → results/figures/figure2_bootstrap_sharpe.html
+2026-04-19 14:00:48,255 [INFO]   Saved figure3_beta_drift.html → results/figures/figure3_beta_drift.html
+2026-04-19 14:00:48,255 [INFO]   Saved figure4_hmm_regime.html → results/figures/figure4_hmm_regime.html
+2026-04-19 14:00:48,255 [INFO]   Saved appendix_b_delta_sensitivity.html → results/figures/appendix_b_delta_sensitivity.html
+2026-04-19 14:00:48,255 [INFO] 
+============================================================
+2026-04-19 14:00:48,255 [INFO] Analysis complete.
+2026-04-19 14:00:48,255 [INFO] Open results/figures/*.html to inspect interactive figures.
+2026-04-19 14:00:48,255 [INFO] CSV tables are in results/tables/.
+2026-04-19 14:00:48,255 [INFO] ============================================================
+======================================================================
+SURVIVORSHIP BIAS AUDIT
+======================================================================
+Universe : 50 tickers
+Period   : 2020-01-01 → 2024-12-31
+
+LATE ADDITIONS (1 tickers added after 2020-01-01):
+  TSLA     added 2020-12-21  —  Tesla added to S&P 500 effective Dec 21, 2020. Was not in index Jan–Dec 2020.
+
+RENAME EVENTS (continuous membership, no bias):
+  META     renamed 2022-06-09  —  Facebook (FB) renamed to Meta Platforms (META) on Jun 9, 2022. Continuous S&P 500 member throughout. No survivorship issue.
+
+Bias direction   : UPWARD (late additions inflate performance)
+Magnitude estimate: 2.0% of universe tickers affected. Estimated Sharpe inflation: < 2% for large-cap universe (late-added names rarely form cointegrated pairs due to high idiosyncratic vol). Appendix A provides sensitivity analysis.
+
+NARRATIVE:
+The following tickers were added to the S&P 500 after the backtest start date:
+  TSLA: added 2020-12-21 — Tesla added to S&P 500 effective Dec 21, 2020. Was not in index Jan–Dec 2020.
+
+For our specific universe of 50 large-cap names, this primarily affects TSLA (added December 21, 2020). Using TSLA data from January 2020 — before it joined the index — constitutes a forward-looking bias: real-time S&P 500 investors would not have had TSLA in their cointegration scan before December 2020.
+
+Sensitivity bound: We re-run pair selection excluding TSLA entirely and report the difference in pass rate and portfolio Sharpe ratio. Given that TSLA forms very few cointegrated pairs (high idiosyncratic volatility disrupts cointegration), the expected impact on reported results is small.
+======================================================================

@@ -1,0 +1,25 @@
+Regime,Branch,N Folds,Mean Sharpe,Mean MaxDD (%),N Trades
+COVID shock,Kalman (B),2,-2.22,-0.25,95
+COVID shock,Adaptive-δ (E),2,-0.943,-0.23,107
+COVID shock,Kalman+HMM (C),2,-2.346,-0.18,56
+COVID shock,VGate (F),2,-1.435,-0.17,52
+COVID shock,OLS (A),2,-0.912,-0.34,76
+COVID shock,OLS-cap (D),2,-2.542,-0.52,286
+QE recovery,Kalman (B),3,-0.504,-0.2,231
+QE recovery,Adaptive-δ (E),3,-0.824,-0.19,278
+QE recovery,Kalman+HMM (C),3,-0.472,-0.15,123
+QE recovery,VGate (F),3,-0.128,-0.16,134
+QE recovery,OLS (A),3,0.517,-0.4,155
+QE recovery,OLS-cap (D),3,-0.497,-0.52,496
+Rate hike cycle,Kalman (B),5,-2.505,-0.42,338
+Rate hike cycle,Adaptive-δ (E),5,-2.568,-0.38,392
+Rate hike cycle,Kalman+HMM (C),5,-1.946,-0.29,176
+Rate hike cycle,VGate (F),5,-1.779,-0.27,196
+Rate hike cycle,OLS (A),5,0.014,-1.37,198
+Rate hike cycle,OLS-cap (D),5,-0.674,-1.52,701
+AI concentration,Kalman (B),4,-2.662,-0.3,268
+AI concentration,Adaptive-δ (E),4,-2.463,-0.24,311
+AI concentration,Kalman+HMM (C),4,-1.89,-0.21,153
+AI concentration,VGate (F),4,-1.802,-0.22,171
+AI concentration,OLS (A),4,-0.5,-1.56,178
+AI concentration,OLS-cap (D),4,-1.549,-1.8,667

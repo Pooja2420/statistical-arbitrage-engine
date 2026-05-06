@@ -1,0 +1,127 @@
+% 2_related_work.tex
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Pairs Trading and Statistical Arbitrage}
+The modern pairs trading literature traces to \citet{gatev2006pairs}, who document
+that a distance-based relative-value strategy on U.S.\ equities earns mean annual
+excess returns of approximately 11\% over the period 1962--2002.  Their methodology
+pairs stocks by minimising the sum of squared deviations in normalised price histories,
+applies a static opening threshold of two standard deviations, and is evaluated on a
+rolling one-year formation / six-month trading window, a design that explicitly avoids
+look-ahead bias.  Gatev et al.\ conclude that the strategy's returns cannot be fully
+explained by standard risk factors and attribute the source to arbitrage capital
+constraints and convergence risk.
+
+\citet{avellaneda2010statistical} extend the framework by modelling the spread as an
+Ornstein--Uhlenbeck (OU) process and deriving optimal entry and exit thresholds from
+a mean-variance criterion.  Their empirical application to 750 U.S.\ equities generates
+Sharpe ratios above 1.0 in the pre-2008 period, declining markedly in the post-crisis
+era as volatility regimes shift.  Both papers treat the hedge ratio as a fixed
+parameter estimated on the formation window, a simplification this paper relaxes.
+
+More recent work has examined the microstructure of pairs trading profitability.
+\citet{do2010does} find that post-2002 returns are substantially lower, attributing
+the decline to increased competition among arbitrageurs.  \citet{engelberg2009decomposing}
+decompose pairs returns into fundamental news and noise components, finding that
+roughly two-thirds arise from noise reversion rather than fundamental convergence.
+The most comprehensive cross-method comparison to date is \citet{rad2016profitability},
+who evaluate distance, cointegration, and copula methods across the full U.S.\ equity
+market (1962--2014) and find that all three remain profitable before transaction costs,
+with the cointegration approach most robust during periods of market stress.  All
+methods in \citet{rad2016profitability} use static hedge ratios.  Relative to this body
+of work, the present paper focuses not on whether pairs trading is profitable in
+aggregate, but on whether the \emph{mode of hedge ratio estimation} (static versus dynamic)
+materially affects risk-adjusted performance in the demanding 2020--2024 multi-regime
+window.
+
+\subsection{Cointegration-Based Methods}
+The distance-based approach of \citet{gatev2006pairs} was formalised statistically
+by \citet{vidyamurthy2004pairs}, who applied the Engle--Granger two-step cointegration
+test \citep{engel1987cointegration} to equity pairs selection.  The Engle--Granger
+framework yields a static OLS hedge ratio $\bhat$ from the regression
+$\log A_t = \bhat \cdot \log B_t + \varepsilon_t$, and the residual $\et$ constitutes
+the spread.  Under cointegration, $\et$ is $I(0)$ and mean-reverting, justifying
+the pairs trading signal.
+
+\citet{johansen1988statistical} provides a maximum-likelihood framework for testing
+and estimating multiple cointegrating vectors, yielding a more efficient hedge ratio
+estimate when the number of common stochastic trends is unknown.  The Johansen trace
+statistic is asymptotically more powerful than Engle--Granger for identifying
+cointegrated systems with near-unit-root residuals.  We apply both tests jointly
+in our pair-selection filter, requiring both the Engle--Granger $p$-value to be
+below 0.05 and the Johansen trace statistic to exceed its 95\% critical value---a
+conservative dual screen that reduces false-positive pair selection.
+
+The stability of estimated cointegrating vectors has received attention in
+macroeconometrics \citep{hansen1992tests} but has been largely ignored in the pairs
+trading literature, where pairs are typically reselected on each training window
+without testing for structural breaks in the hedge ratio.  \citet{huck2015pairs}
+document that pairs selected for cointegration on historical data frequently fail to
+maintain the relationship out-of-sample, a finding consistent with the time-varying
+$\bt$ hypothesis motivating this paper.
+
+\subsection{Dynamic Hedge Ratio Estimation}
+The Kalman filter has a long history in finance for estimating time-varying
+parameters \citep{harvey1990forecasting}.  Applied to the pairs trading hedge ratio,
+it treats $\bt$ as a latent state evolving as a random walk with process noise
+$\Qt = \delta / (1 - \delta)$, and updates the estimate sequentially using the
+observation $\log A_t = \bt \cdot \log B_t + \et$ \citep{chan2013algorithmic}.
+The key hyperparameter $\delta$ controls the adaptation speed: small $\delta$
+produces a slowly adapting ratio that approximates OLS on long windows, while
+large $\delta$ may over-fit to measurement noise.
+
+The foundational reference for the state-space perspective on statistical arbitrage
+is \citet{pole2007statistical}, who develops a systematic framework connecting
+Kalman filtering, cointegration, and dynamic position sizing.
+Building on this, \citet{zeng2014pairs} derive a generalised Kalman filter for
+pairs trading that unifies observation-noise and process-noise estimation within
+a single EM step, demonstrating superior hedge ratio accuracy versus
+single-hyperparameter variants in simulation.
+\citet{nourahmadi2023kalman} apply Kalman-filtered hedge ratio estimation to pairs
+trading in the Iranian automobile sector and report improved signal stability
+relative to OLS, but their evaluation covers a single sector with limited pairs and
+no formal bootstrap or walk-forward inference.  The theoretical grounding for
+Kalman-based hedge ratio estimation in the OU context was formalised by
+\citet{elliott2005pairs}, who derive the optimal filter under a state-space model
+with OU measurement errors.  \citet{kim2019pairs} study pairs trading under a
+mean-reverting jump-diffusion spread model and show that accounting for jump risk
+in the spread substantially alters optimal entry and exit thresholds, a finding
+consistent with the regime-switching intuition motivating Branch~C of this paper.
+In contrast to all prior applied work, we evaluate the
+Kalman approach across a 50-stock cross-section with walk-forward validation and
+BCa bootstrap confidence intervals, enabling formal hypothesis testing of H1.
+
+An alternative to the Kalman filter is the exponentially weighted moving average
+(EWMA) regression, which is computationally simpler but lacks the principled
+prediction-correction structure that allows the Kalman filter to propagate
+uncertainty through the hedge ratio estimate.  DCC-GARCH models
+\citep{engle2002dynamic} provide another route to time-varying covariance
+estimation but are substantially more parameter-intensive than the one-parameter
+Kalman model we study.  We restrict attention to the Kalman filter as the
+practitioner-standard approach against which formal inference has been absent.
+
+\subsection{Regime-Switching and HMM Methods in Trading}
+Hidden Markov Models for financial time series originate with
+\citet{hamilton1989new}, who applied a two-state Markov-switching model to U.S.\ GNP
+growth.  Applied to equity trading, HMMs have primarily been used to model market-wide
+regimes (bull, bear, and sideways states) using broad market index features such as
+realised volatility and returns \citep{kim1999hidden}.
+
+The application most directly related to this paper is \citet{fanelli2023hmm}, who fit
+a two-state HMM to crude oil futures pairs and find that suppressing entries in turbulent
+HMM states improves both Sharpe ratio and maximum drawdown relative to an unfiltered
+strategy.  Their feature set, however, uses market-wide petroleum market indicators rather
+than pair-specific features, making it unsuitable for application to a diverse equity
+universe where individual pair dynamics vary considerably.  We depart from \citet{fanelli2023hmm}
+by constructing pair-specific HMM features (spread realised volatility, spread
+autocorrelation, and rolling ADF $p$-value) that directly measure the health of
+the pair's mean-reversion dynamic rather than the ambient market environment.
+
+The combination of Kalman-filtered hedge ratio and HMM regime conditioning has been
+explored by \citet{avalos2017computing}, who implement a blended Kalman-HMM system
+on a single equity pair (Coca-Cola / PepsiCo) using OU parameter transitions as
+regime features.  Their work validates the broad architecture but does not evaluate
+the approach on a cross-section of pairs, does not use pair-specific statistical-test
+features (spread volatility, autocorrelation, ADF $p$-value), and provides no
+walk-forward or bootstrap inference.  The present paper addresses all three gaps.

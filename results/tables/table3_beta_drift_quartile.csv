@@ -1,0 +1,5 @@
+Quartile,Drift Rate Range (monthly),N Folds,Mean Sharpe (OLS),Mean Sharpe (Kalman),Sharpe Improvement
+Q1 (slow),0.0070–0.0088,4,-0.093,-2.55,-2.457
+Q2,0.0090–0.0095,3,-0.036,-2.383,-2.347
+Q3,0.0096–0.0107,3,-0.825,-2.801,-1.976
+Q4 (fast),0.0111–0.0125,4,0.189,-0.843,-1.032

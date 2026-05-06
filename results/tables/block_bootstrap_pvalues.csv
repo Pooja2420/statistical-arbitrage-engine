@@ -1,0 +1,4 @@
+Test,N_folds,N_positive,Wilcoxon_W_nominal,p_nominal_wilcoxon,p_block_bootstrap,Block_size,B_resamples
+"H1 (Kalman vs OLS, Sharpe, two-sided)",14,2,7.0,0.0023193359375,0.015,2,10000
+"H2 primary (HMM vs Kalman, MaxDD, one-sided)",14,12,102.0,0.0009297142800223634,0.0143,2,10000
+"H2 secondary (HMM vs Kalman, Sharpe, two-sided)",14,8,77.0,0.13525390625,0.1982,2,10000

@@ -1,0 +1,2 @@
+branch_a,branch_b,mean_sharpe_a,mean_sharpe_b,mean_sharpe_delta,std_sharpe_delta,wilcoxon_stat,wilcoxon_pvalue,n_folds,direction,boot_sharpe_a,boot_sharpe_b,boot_delta_sharpe,boot_ci_lower_delta,boot_ci_upper_delta,boot_p_value_one_sided,boot_p_value_two_sided,boot_n_bootstrap,boot_confidence
+ols,kalman,-0.15714549839953987,-2.080121101937418,-1.9229756035378787,1.588324831948351,7.0,0.0023193359375,14,A >= B,-0.0805,-1.8208,-1.7403,-2.8328,-0.7111,1.0,0.0,1000,0.95

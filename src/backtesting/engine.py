@@ -54,7 +54,7 @@ class BacktestConfig:
     transaction_cost_bps: float = 5.0       # One-way cost in basis points
     slippage_bps: float = 2.0              # Slippage in basis points (per trade)
     stop_loss_pct: float = 0.05             # 5 % position stop-loss
-    max_holding_days: int = 30              # Force-close after this many days
+    max_holding_days: int = 45              # Force-close after this many days
 
 
 # ---------------------------------------------------------------------------
@@ -186,6 +186,9 @@ class PairsBacktestEngine:
         entry_zscore = 0.0
         holding_days = 0
         entry_price_a = entry_price_b = 0.0
+        # prev_unrealised tracks cumulative P&L at end of previous bar so we
+        # can compute the INCREMENTAL daily P&L (avoids double-counting).
+        prev_unrealised = 0.0
 
         dates = data.index
         n = len(dates)
@@ -201,84 +204,91 @@ class PairsBacktestEngine:
             new_signal = data.loc[prev_date, "signal"]   # signal from yesterday
             z_now = data.loc[today, "zscore"] if "zscore" in data.columns else 0.0
 
-            # --- compute daily P&L for open position ---
             day_pnl = 0.0
             if position != 0:
                 holding_days += 1
-                # Dollar-neutral P&L
-                # Long spread: long A, short B
-                # Short spread: short A, long B
-                pnl_a = (pa - entry_price_a) / entry_price_a
-                pnl_b = (pb - entry_price_b) / entry_price_b
                 notional = cfg.position_size_pct * entry_equity
+
+                # Cumulative unrealised P&L from entry to today
+                ret_a = (pa - entry_price_a) / entry_price_a
+                ret_b = (pb - entry_price_b) / entry_price_b
                 if position == 1:
-                    day_pnl = notional * (pnl_a - beta * pnl_b) / (1 + beta)
+                    curr_unrealised = notional * (ret_a - beta * ret_b) / (1 + beta)
                 else:
-                    day_pnl = notional * (-pnl_a + beta * pnl_b) / (1 + beta)
+                    curr_unrealised = notional * (-ret_a + beta * ret_b) / (1 + beta)
 
-                # Stop-loss check
-                unrealised_return = day_pnl / (notional / (1 + beta))
+                # Incremental daily P&L = change from previous bar's cumulative
+                day_pnl = curr_unrealised - prev_unrealised
+
+                # Unrealised return for stop-loss check (uses cumulative)
+                unrealised_return = (
+                    curr_unrealised / (notional / (1 + beta))
+                    if notional > 1e-9 else 0.0
+                )
+
+                exit_cost = notional * (
+                    (cfg.transaction_cost_bps + cfg.slippage_bps) / 10_000
+                ) * 2
+                saved_direction = position   # save before zeroing
+
                 if unrealised_return < -cfg.stop_loss_pct:
-                    position, day_pnl, exit_reason = self._close_position(
-                        position, pa, pb, beta, entry_price_a, entry_price_b,
-                        entry_equity, cfg, "stop_loss"
-                    )
+                    day_pnl -= exit_cost
                     trades.append(Trade(
                         pair=pair_name,
                         entry_date=entry_date,
                         exit_date=today,
-                        direction=position if position != 0 else (1 if pnl_a > pnl_b else -1),
+                        direction=saved_direction,
                         entry_zscore=entry_zscore,
                         exit_zscore=float(z_now),
-                        pnl=day_pnl,
-                        return_pct=day_pnl / (entry_equity * cfg.position_size_pct),
+                        pnl=curr_unrealised - exit_cost,
+                        return_pct=(curr_unrealised - exit_cost) / max(notional, 1e-9),
                         holding_days=holding_days,
-                        exit_reason=exit_reason,
+                        exit_reason="stop_loss",
                     ))
                     position = 0
                     holding_days = 0
+                    prev_unrealised = 0.0
 
-                # Time-limit check
                 elif holding_days >= cfg.max_holding_days:
-                    position, day_pnl, exit_reason = self._close_position(
-                        position, pa, pb, beta, entry_price_a, entry_price_b,
-                        entry_equity, cfg, "time_limit"
-                    )
+                    day_pnl -= exit_cost
                     trades.append(Trade(
                         pair=pair_name,
                         entry_date=entry_date,
                         exit_date=today,
-                        direction=position if position != 0 else 0,
+                        direction=saved_direction,
                         entry_zscore=entry_zscore,
                         exit_zscore=float(z_now),
-                        pnl=day_pnl,
-                        return_pct=day_pnl / (entry_equity * cfg.position_size_pct),
+                        pnl=curr_unrealised - exit_cost,
+                        return_pct=(curr_unrealised - exit_cost) / max(notional, 1e-9),
                         holding_days=holding_days,
-                        exit_reason=exit_reason,
+                        exit_reason="time_limit",
                     ))
                     position = 0
                     holding_days = 0
+                    prev_unrealised = 0.0
 
-                # Signal exit
                 elif new_signal == 0 and position != 0:
-                    _, day_pnl, _ = self._close_position(
-                        position, pa, pb, beta, entry_price_a, entry_price_b,
-                        entry_equity, cfg, "signal"
-                    )
+                    day_pnl -= exit_cost
                     trades.append(Trade(
                         pair=pair_name,
                         entry_date=entry_date,
                         exit_date=today,
-                        direction=position,
+                        direction=saved_direction,
                         entry_zscore=entry_zscore,
                         exit_zscore=float(z_now),
-                        pnl=day_pnl,
-                        return_pct=day_pnl / (entry_equity * cfg.position_size_pct),
+                        pnl=curr_unrealised - exit_cost,
+                        return_pct=(curr_unrealised - exit_cost) / max(notional, 1e-9),
                         holding_days=holding_days,
                         exit_reason="signal",
                     ))
                     position = 0
                     holding_days = 0
+                    prev_unrealised = 0.0
+
+                else:
+                    # Still in position — carry forward today's cumulative as
+                    # the baseline for tomorrow's incremental P&L.
+                    prev_unrealised = curr_unrealised
 
             # --- open new position ---
             if position == 0 and new_signal != 0:
@@ -291,10 +301,11 @@ class PairsBacktestEngine:
                 entry_price_b = pb
                 entry_zscore = float(z_now)
                 holding_days = 0
+                prev_unrealised = 0.0   # reset cumulative baseline at entry
 
             equity += day_pnl
             equity_curve.append(equity)
-            daily_returns.append(day_pnl / (equity - day_pnl) if equity != day_pnl else 0.0)
+            daily_returns.append(day_pnl / (equity - day_pnl) if abs(equity - day_pnl) > 1e-9 else 0.0)
 
         equity_series = pd.Series(equity_curve, index=dates[1:], name="equity")
         returns_series = pd.Series(daily_returns, index=dates[1:], name="daily_return")

@@ -74,7 +74,7 @@ class KalmanFilterHedge:
         self,
         delta: float = 1e-4,
         observation_cov: Optional[float] = None,
-        zscore_window: int = 30,
+        zscore_window: int = 60,
     ) -> None:
         self.delta = delta
         self.observation_cov = observation_cov
@@ -116,8 +116,10 @@ class KalmanFilterHedge:
         n = len(log_a)
 
         # --- initialise state ---
-        # Prior for beta: OLS estimate on first 30 days (or all if < 30)
-        init_window = min(30, n)
+        # Prior for beta: OLS estimate on first 60 days (or all if < 60)
+        # A 60-day window matches the z-score rolling window and provides
+        # a stable prior for the hedge ratio.
+        init_window = min(60, n)
         beta_init = float(np.polyfit(log_b[:init_window], log_a[:init_window], 1)[0])
         P = 1.0           # prior variance — deliberately vague
 
@@ -224,17 +226,17 @@ class MeanReversionSignal:
     entry_z : float
         Z-score threshold to open a new position (default 2.0).
     exit_z : float
-        Z-score threshold to close a position (default 0.5).
+        Z-score threshold to close a position (default 1.0).
     stop_z : float
-        Emergency stop-loss z-score (default 3.5).  If the spread moves
+        Emergency stop-loss z-score (default 4.0).  If the spread moves
         this far against us, we close regardless.
     """
 
     def __init__(
         self,
         entry_z: float = 2.0,
-        exit_z: float = 0.5,
-        stop_z: float = 3.5,
+        exit_z: float = 1.0,
+        stop_z: float = 4.0,
     ) -> None:
         self.entry_z = entry_z
         self.exit_z = exit_z
@@ -268,13 +270,17 @@ class MeanReversionSignal:
                     position = -1         # spread is high → short
 
             elif position == 1:
-                # Long the spread — check for exit or stop
-                if z > -self.exit_z or z > self.stop_z:
+                # Long the spread (entered at z < -entry_z, expect z to rise)
+                # Normal exit: spread reverted past exit threshold toward mean
+                # Stop-loss: spread fell even further (deeper negative z = bigger loss)
+                if z > -self.exit_z or z < -self.stop_z:
                     position = 0
 
             elif position == -1:
-                # Short the spread — check for exit or stop
-                if z < self.exit_z or z < -self.stop_z:
+                # Short the spread (entered at z > +entry_z, expect z to fall)
+                # Normal exit: spread reverted past exit threshold toward mean
+                # Stop-loss: spread rose even further (larger positive z = bigger loss)
+                if z < self.exit_z or z > self.stop_z:
                     position = 0
 
             signals[date] = position
@@ -290,3 +296,129 @@ class MeanReversionSignal:
         """
         z = kalman_output["zscore"]
         return (-z / self.entry_z).clip(-1.0, 1.0)
+
+
+# ---------------------------------------------------------------------------
+# Adaptive signal generation with posterior variance entry gate (Branch F)
+# ---------------------------------------------------------------------------
+
+
+class MeanReversionSignalAdaptive:
+    """
+    Adaptive mean-reversion signal that widens the entry z-score threshold
+    when the Kalman posterior variance P_t is elevated.
+
+    Rationale (Signal Quality Paradox fix)
+    ---------------------------------------
+    When P_t is large relative to its rolling mean, the hedge ratio estimate
+    is uncertain.  Entries made during high-variance periods are more likely
+    to be contaminated by beta estimation noise, yielding low signal-exit
+    win rates.  By widening the entry threshold proportionally to P_t / P_bar,
+    we require a stronger spread deviation before opening a position, filtering
+    out noise-driven entries.
+
+    Entry rule
+    ----------
+    At each time t, the effective entry threshold is:
+
+        entry_z_t = entry_z + variance_scale * (P_t / P_bar_20)
+
+    where P_bar_20 is the 20-day rolling mean of the posterior variance series.
+    When P_t == P_bar_20 (typical uncertainty) the threshold is augmented by
+    variance_scale; when P_t >> P_bar_20 the threshold is widened further.
+
+    Parameters
+    ----------
+    entry_z : float
+        Base entry z-score threshold (default 2.0).
+    exit_z : float
+        Z-score threshold to close a position (default 1.0).
+    stop_z : float
+        Stop-loss z-score (default 4.0).
+    variance_scale : float
+        Scaling factor alpha for the variance gate (default 0.5).
+        A value of 0.5 means that when P_t equals its 20-day mean, the
+        effective entry threshold is widened by 0.5 standard deviations.
+    variance_window : int
+        Rolling window (in trading days) for computing P_bar (default 20).
+    """
+
+    def __init__(
+        self,
+        entry_z: float = 2.0,
+        exit_z: float = 1.0,
+        stop_z: float = 4.0,
+        variance_scale: float = 0.5,
+        variance_window: int = 20,
+    ) -> None:
+        self.entry_z = entry_z
+        self.exit_z = exit_z
+        self.stop_z = stop_z
+        self.variance_scale = variance_scale
+        self.variance_window = variance_window
+
+    def generate(self, kalman_output: pd.DataFrame) -> pd.Series:
+        """
+        Generate position signals with variance-gated entry thresholds.
+
+        Parameters
+        ----------
+        kalman_output : pd.DataFrame
+            Must contain columns 'zscore' and 'variance'.
+            'variance' is the Kalman posterior variance P_t.
+
+        Returns
+        -------
+        pd.Series of int {-1, 0, +1}, indexed same as kalman_output.
+            +1 = long spread  (buy A, sell B)
+            -1 = short spread (sell A, buy B)
+             0 = flat
+        """
+        if "variance" not in kalman_output.columns:
+            raise ValueError(
+                "MeanReversionSignalAdaptive requires a 'variance' column in kalman_output. "
+                "Ensure the Kalman output DataFrame includes posterior variance P_t."
+            )
+
+        zscore = kalman_output["zscore"].copy()
+        variance = kalman_output["variance"].copy()
+
+        # Compute rolling mean of P_t over variance_window days
+        p_bar = variance.rolling(self.variance_window, min_periods=1).mean()
+
+        # Adaptive entry threshold: entry_z_t = entry_z + alpha * (P_t / P_bar_20)
+        # Guard against zero P_bar
+        ratio = variance / p_bar.replace(0, np.nan).fillna(1.0)
+        entry_z_adaptive = self.entry_z + self.variance_scale * ratio
+
+        signals = pd.Series(0, index=zscore.index, dtype=int)
+        position = 0
+
+        for i, date in enumerate(zscore.index):
+            z = zscore.iloc[i]
+            ez = float(entry_z_adaptive.iloc[i]) if not np.isnan(entry_z_adaptive.iloc[i]) else self.entry_z
+
+            if np.isnan(z):
+                signals[date] = 0
+                continue
+
+            if position == 0:
+                # Entry: use adaptive (wider) threshold
+                if z < -ez:
+                    position = 1
+                elif z > ez:
+                    position = -1
+
+            elif position == 1:
+                # Long spread: exit when spread reverts or stop triggered
+                if z > -self.exit_z or z < -self.stop_z:
+                    position = 0
+
+            elif position == -1:
+                # Short spread: exit when spread reverts or stop triggered
+                if z < self.exit_z or z > self.stop_z:
+                    position = 0
+
+            signals[date] = position
+
+        return signals

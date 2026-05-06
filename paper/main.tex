@@ -1,0 +1,125 @@
+% ============================================================
+% main.tex — QME 2026 Conference Paper
+% "The Economics of Equity Co-Movement Persistence:
+%  Regime-Adaptive Estimation of Dynamic Hedge Ratios in Pairs Trading"
+%
+% Compile:  pdflatex main && bibtex main && pdflatex main && pdflatex main
+%       or: latexmk -pdf main
+% ============================================================
+\documentclass[12pt]{article}
+
+% ---------- Page layout ----------
+\usepackage[margin=1in]{geometry}
+
+% ---------- Typography ----------
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+
+% ---------- Math ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{bm}
+
+% ---------- Bibliography ----------
+\usepackage[round,sort&compress]{natbib}
+\bibliographystyle{plainnat}
+
+% ---------- Figures & Tables ----------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage[format=plain, labelfont=bf, font=small]{caption}
+\usepackage{subcaption}
+
+% ---------- Hyperlinks ----------
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{cleveref}
+% Make \doi{} in bibliography a clickable hyperlink (overrides \providecommand in .bbl)
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:\,#1}}}
+
+% ---------- Algorithms ----------
+\usepackage[ruled,vlined]{algorithm2e}
+
+% ---------- Miscellaneous ----------
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\onehalfspacing
+
+% ---------- Paper-specific notation ----------
+\input{math_commands}
+
+% ---------- Itemized bibliography ----------
+% \@biblabel{num} is called by natbib's \NAT@anchor to render the item label.
+% Replacing it with \textbullet gives bullets while leaving all natbib citation
+% machinery (\bibcite writes, hyperref anchors via \hyper@natanchorstart) intact.
+% \makeatletter is required because \@biblabel contains an @ character.
+\makeatletter
+\renewcommand{\@biblabel}[1]{\textbullet}
+\makeatother
+\renewenvironment{thebibliography}[1]{%
+  \section*{\refname}%
+  \addcontentsline{toc}{section}{\refname}%
+  \list{\textbullet}{%
+    \setlength{\leftmargin}{1.5em}%
+    \setlength{\labelwidth}{1em}%
+    \setlength{\labelsep}{0.5em}%
+    \setlength{\itemsep}{4pt}%
+    \setlength{\parsep}{0pt}%
+  }%
+}{%
+  \endlist%
+}
+
+% ============================================================
+\title{Hedge Ratio Estimation and Risk--Return Dissociation\\
+  in Pairs Trading: Kalman Filtering under Structural Instability}
+
+\author{Pooja Venugopal Baskaran\\
+  \small Jarvis College of Computing and Digital Media, DePaul University (Alumni)\\
+  \small\texttt{pooja.vb2000@gmail.com}}
+
+\date{May 2026}
+% ============================================================
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/0_abstract}
+\end{abstract}
+
+\noindent\textbf{JEL Classification:} G11, G14, C22, C58\\
+\noindent\textbf{Keywords:} pairs trading, Kalman filter, hedge ratio estimation,
+Hidden Markov Model, walk-forward validation, statistical arbitrage,
+drawdown containment, regime switching
+
+\bigskip
+\noindent\textit{This is a working paper / preprint.  Comments welcome.}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections/1_introduction}
+\input{sections/2_related_work}
+\input{sections/3_data}
+\input{sections/4_methodology}
+\input{sections/5_results}
+\input{sections/6_discussion}
+\input{sections/7_conclusion}
+
+% ============================================================
+\clearpage
+\bibliography{references}
+% ============================================================
+
+\clearpage
+\input{sections/A_appendix}
+
+\end{document}

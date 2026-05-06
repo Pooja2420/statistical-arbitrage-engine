@@ -1,0 +1,4 @@
+Branch,sharpe,mdd,n_trades,turb_pct
+B: Kalman,-2.08,-0.31,932,23%
+C: Kalman+HMM,-1.671,-0.22,508,23%
+G: Kalman+VolThresh,-2.16,-0.29,740,~varies

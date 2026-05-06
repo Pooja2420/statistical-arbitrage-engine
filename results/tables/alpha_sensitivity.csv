@@ -1,0 +1,5 @@
+alpha,fold_mean_sharpe,fold_mean_maxdd,n_trades_total,mean_win_rate_pct
+0.25,-1.847,-0.003,710,46.3
+0.5,-1.382,-0.002,553,46.9
+1.0,-1.29,-0.002,360,47.4
+2.0,-0.987,-0.001,124,44.4

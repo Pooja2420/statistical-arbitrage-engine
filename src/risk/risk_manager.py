@@ -16,7 +16,8 @@ Three layers of risk control
 """
 
 import logging
-from typing import Dict, List, Optional
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Union
 
 import numpy as np
 import pandas as pd
@@ -257,6 +258,240 @@ def compute_portfolio_heatmap(
     """
     df = pd.DataFrame(pair_returns).dropna()
     return df.corr()
+
+
+# ---------------------------------------------------------------------------
+# Bootstrap confidence interval for Sharpe ratio
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class BootstrapResult:
+    """Output from a bootstrap confidence interval calculation."""
+
+    point_estimate: float
+    ci_lower: float
+    ci_upper: float
+    confidence: float
+    n_bootstrap: int
+    n_observations: int
+    method: str = "BCa"
+
+    def __str__(self) -> str:
+        return (
+            f"Sharpe = {self.point_estimate:.3f}  "
+            f"{int(self.confidence * 100)}% CI [{self.ci_lower:.3f}, {self.ci_upper:.3f}]  "
+            f"(n={self.n_observations}, B={self.n_bootstrap}, method={self.method})"
+        )
+
+    def to_dict(self) -> dict:
+        return {
+            "sharpe": round(self.point_estimate, 4),
+            "ci_lower": round(self.ci_lower, 4),
+            "ci_upper": round(self.ci_upper, 4),
+            "confidence": self.confidence,
+            "n_bootstrap": self.n_bootstrap,
+            "n_observations": self.n_observations,
+            "ci_width": round(self.ci_upper - self.ci_lower, 4),
+            "method": self.method,
+        }
+
+
+def _sharpe_from_returns(returns: np.ndarray, trading_days: int = 252) -> float:
+    """Annualised Sharpe ratio from a 1-D array of daily returns."""
+    if len(returns) < 2:
+        return 0.0
+    std = np.std(returns, ddof=1)
+    if std == 0:
+        return 0.0
+    return float(np.mean(returns) / std * np.sqrt(trading_days))
+
+
+def bootstrap_sharpe_ci(
+    daily_returns: "pd.Series | np.ndarray | List[float]",
+    confidence: float = 0.95,
+    n_bootstrap: int = 1000,
+    trading_days: int = 252,
+    random_seed: int = 42,
+) -> BootstrapResult:
+    """
+    Bias-corrected and accelerated (BCa) bootstrap confidence interval for
+    the annualised Sharpe ratio.
+
+    BCa adjusts for both bias (the bootstrap distribution may be shifted
+    relative to the true parameter) and skewness (the distribution may not
+    be symmetric), making it more accurate than the naive percentile interval
+    for small samples — exactly the situation we face with ~100–300 trades.
+
+    Parameters
+    ----------
+    daily_returns : array-like
+        Daily portfolio returns (fractions, not percentages).
+        Can be trade-level returns or time-series daily returns.
+    confidence : float
+        Confidence level (default 0.95 → 95 % CI).
+    n_bootstrap : int
+        Number of bootstrap resamples (default 1000).
+    trading_days : int
+        Trading days per year for annualisation (default 252).
+    random_seed : int
+        Random seed for reproducibility.
+
+    Returns
+    -------
+    BootstrapResult
+        Contains point_estimate, ci_lower, ci_upper, and diagnostic fields.
+
+    Notes
+    -----
+    With fewer than 20 observations the BCa jackknife acceleration estimate
+    is unreliable; we fall back to the standard percentile interval and log
+    a warning.
+    """
+    rng = np.random.default_rng(random_seed)
+
+    if hasattr(daily_returns, "values"):
+        arr = daily_returns.dropna().values.astype(float)
+    else:
+        arr = np.array(daily_returns, dtype=float)
+        arr = arr[~np.isnan(arr)]
+
+    n = len(arr)
+    point_est = _sharpe_from_returns(arr, trading_days)
+
+    if n < 4:
+        logger.warning("bootstrap_sharpe_ci: only %d observations — CI will be degenerate.", n)
+        return BootstrapResult(
+            point_estimate=point_est,
+            ci_lower=float("nan"),
+            ci_upper=float("nan"),
+            confidence=confidence,
+            n_bootstrap=n_bootstrap,
+            n_observations=n,
+            method="insufficient_data",
+        )
+
+    # Bootstrap distribution
+    boot_sharpes = np.array([
+        _sharpe_from_returns(rng.choice(arr, size=n, replace=True), trading_days)
+        for _ in range(n_bootstrap)
+    ])
+
+    alpha = 1.0 - confidence
+    use_bca = n >= 20
+
+    if use_bca:
+        # --- BCa: bias-correction term z0 ---
+        z0 = stats.norm.ppf(np.mean(boot_sharpes < point_est) + 1e-9)
+
+        # --- BCa: acceleration term via jackknife ---
+        jack_sharpes = np.array([
+            _sharpe_from_returns(np.delete(arr, i), trading_days)
+            for i in range(n)
+        ])
+        jack_mean = np.mean(jack_sharpes)
+        num = np.sum((jack_mean - jack_sharpes) ** 3)
+        denom = 6.0 * (np.sum((jack_mean - jack_sharpes) ** 2) ** 1.5)
+        accel = num / denom if abs(denom) > 1e-12 else 0.0
+
+        # Adjusted quantile levels
+        z_lo = stats.norm.ppf(alpha / 2)
+        z_hi = stats.norm.ppf(1 - alpha / 2)
+
+        def _adj_q(z_q: float) -> float:
+            num_q = z0 + z_q
+            return float(stats.norm.cdf(z0 + num_q / (1 - accel * num_q)))
+
+        q_lo = _adj_q(z_lo)
+        q_hi = _adj_q(z_hi)
+        # Clamp to valid percentile range
+        q_lo = max(0.001, min(q_lo, 0.499))
+        q_hi = min(0.999, max(q_hi, 0.501))
+
+        ci_lower = float(np.percentile(boot_sharpes, q_lo * 100))
+        ci_upper = float(np.percentile(boot_sharpes, q_hi * 100))
+        method = "BCa"
+    else:
+        # Fallback: percentile interval
+        logger.warning(
+            "bootstrap_sharpe_ci: n=%d < 20, using percentile interval (BCa unreliable).", n
+        )
+        ci_lower = float(np.percentile(boot_sharpes, alpha / 2 * 100))
+        ci_upper = float(np.percentile(boot_sharpes, (1 - alpha / 2) * 100))
+        method = "percentile"
+
+    return BootstrapResult(
+        point_estimate=point_est,
+        ci_lower=ci_lower,
+        ci_upper=ci_upper,
+        confidence=confidence,
+        n_bootstrap=n_bootstrap,
+        n_observations=n,
+        method=method,
+    )
+
+
+def bootstrap_sharpe_comparison(
+    returns_a: "pd.Series | np.ndarray",
+    returns_b: "pd.Series | np.ndarray",
+    confidence: float = 0.95,
+    n_bootstrap: int = 1000,
+    trading_days: int = 252,
+    random_seed: int = 42,
+) -> dict:
+    """
+    Bootstrap CI for the difference in Sharpe ratios between two strategies.
+
+    Tests H0: Sharpe(B) - Sharpe(A) = 0.  A p-value is estimated as the
+    fraction of bootstrap resamples where the difference is ≤ 0 (one-sided:
+    B better than A) or by two-sided reflection.
+
+    Returns
+    -------
+    dict with keys: sharpe_a, sharpe_b, delta_sharpe, ci_lower_delta,
+    ci_upper_delta, p_value_one_sided, p_value_two_sided.
+    """
+    rng = np.random.default_rng(random_seed)
+
+    def _to_arr(x):
+        if hasattr(x, "dropna"):
+            return x.dropna().values.astype(float)
+        arr = np.array(x, dtype=float)
+        return arr[~np.isnan(arr)]
+
+    arr_a = _to_arr(returns_a)
+    arr_b = _to_arr(returns_b)
+
+    sharpe_a = _sharpe_from_returns(arr_a, trading_days)
+    sharpe_b = _sharpe_from_returns(arr_b, trading_days)
+    observed_delta = sharpe_b - sharpe_a
+
+    boot_deltas = []
+    for _ in range(n_bootstrap):
+        s_a = _sharpe_from_returns(rng.choice(arr_a, size=len(arr_a), replace=True), trading_days)
+        s_b = _sharpe_from_returns(rng.choice(arr_b, size=len(arr_b), replace=True), trading_days)
+        boot_deltas.append(s_b - s_a)
+
+    boot_deltas = np.array(boot_deltas)
+    alpha = 1.0 - confidence
+    ci_lower = float(np.percentile(boot_deltas, alpha / 2 * 100))
+    ci_upper = float(np.percentile(boot_deltas, (1 - alpha / 2) * 100))
+
+    # p-value: fraction of bootstrap deltas ≤ 0 (one-sided: B > A)
+    p_one_sided = float(np.mean(boot_deltas <= 0))
+    p_two_sided = float(2 * min(np.mean(boot_deltas <= 0), np.mean(boot_deltas >= 0)))
+
+    return {
+        "sharpe_a": round(sharpe_a, 4),
+        "sharpe_b": round(sharpe_b, 4),
+        "delta_sharpe": round(observed_delta, 4),
+        "ci_lower_delta": round(ci_lower, 4),
+        "ci_upper_delta": round(ci_upper, 4),
+        "p_value_one_sided": round(p_one_sided, 4),
+        "p_value_two_sided": round(p_two_sided, 4),
+        "n_bootstrap": n_bootstrap,
+        "confidence": confidence,
+    }
 
 
 def rolling_sharpe(returns: pd.Series, window: int = 63) -> pd.Series:

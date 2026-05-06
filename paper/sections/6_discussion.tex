@@ -1,0 +1,201 @@
+% 6_discussion.tex
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The Kalman Filter as Tail-Risk Manager}
+The central empirical finding is a dissociation between Sharpe performance and
+drawdown containment.  Static OLS achieves fold-mean Sharpe $-0.157$ while
+incurring fold-mean maximum drawdown of $-1.07\%$.  The Kalman branch reverses
+this profile: fold-mean Sharpe falls further to $-2.080$ but fold-mean MaxDD compresses to
+$-0.31\%$, a 71\% reduction in tail loss.  This dissociation arises because the
+Kalman filter operates on two timescales simultaneously.  On the fast timescale
+(daily), continuous $\bt$ updates generate z-score fluctuations that trigger entries
+and exits with 2.3-day average holding periods.  On the slow timescale (multi-week),
+those same updates track genuine co-movement drift and reduce mishedge during
+regime transitions, the mechanism that limits drawdown.  The net Sharpe impact is
+negative because 28~bps round-trip costs (7~bps per leg $\times$ 2 legs $\times$
+2 directions) at 2.3-day holds consume approximately the gross P\&L from each
+short-lived trade.  Gross (pre-cost) Sharpe is positive for all branches, confirming
+the strategy has alpha before cost drag (Appendix~\ref{app:gross}).
+
+\subsection{Economic Interpretation of $\bt$ Trajectories}
+The time-varying hedge ratio $\bt$ encodes dynamic co-movement structure.  An
+increasing $\bt$ indicates that asset $A$ has become more sensitive to the common
+factor driving $B$, consistent with increasing factor-exposure overlap, supply
+chain integration, or demand complementarity as measured by product-market
+proximity \citep{hoberg2016text}.  A declining $\bt$ may reflect
+competitive substitution, supply-chain decoupling, or idiosyncratic capital structure
+change.  The $\beta$-drift quartile results in Table~\ref{tab:beta_drift} show that
+the Sharpe penalty from Kalman tends to decrease with drift speed, consistent with
+genuine co-movement evolution in fast-drifting pairs justifying more frequent hedge
+ratio revision.
+
+\subsection{When Is Dynamic Estimation Warranted?}
+The conditional nature of the Kalman penalty suggests a practical selection heuristic.
+The $\beta$-drift rate estimated on the most recent training window is a forward-looking
+indicator of hedge ratio instability.  Pairs in Q4 (drift $> 0.011$/month) show the
+smallest Kalman underperformance ($\Delta\SR = -1.03$); pairs in Q1
+(drift $< 0.009$/month) show the largest ($\Delta\SR = -2.46$).  In a cost-sensitive implementation, practitioners might restrict Kalman
+estimation to pairs with high estimated drift while using static OLS for stable
+relationships.  A longer sample period or higher-frequency data may be required to
+recover the Kalman Sharpe advantage entirely.
+
+\subsection{Theoretical Foundation of the Signal Quality Paradox}
+The spread decomposition \eqref{eq:spread_decomp} formalises why dynamic estimation
+degrades signal quality rather than improving it.  The OLS spread $\et^{\text{OLS}}$
+is I(0) by the cointegration assumption, making z-score standardisation a valid
+procedure.  The Kalman spread adds the non-stationary term $(\bhat-\bt)\log B_t$:
+as $\bt$ drifts, this term introduces a trend-like component that the 60-day
+rolling mean $\bar\varepsilon_t$ absorbs only partially, because the drift direction
+reverses with each $\bt$ update.  The denominator $\hat\sigma_t$ is simultaneously
+inflated by the variance of the drift term, compressing genuine z-score signals.
+This dual distortion (biased mean and inflated variance) is why Branch~F's
+posterior variance gate, which filters entries during high-$P_t$ epochs, is the
+correct architectural response: $P_t$ measures uncertainty in $\bt$ and thus proxies
+the magnitude of the drift gap $(\bhat-\bt)$, targeting the filter precisely at
+the entries most contaminated by \eqref{eq:spread_decomp}'s non-stationary term.
+Branch~F's partial success (win rate 52.7\%$\to$54.8\%) confirms that $P_t$ is
+informative but not fully sufficient: the residual gap to OLS's 85.3\% reflects
+the structural nature of the problem.  Any z-score computed from a spread containing
+a non-stationary term will carry residual noise that no entry-threshold filter can
+eliminate without directly subtracting the drift term at signal time.  This
+observation motivates a concrete architectural solution for future work:
+compute the entry z-score from $\et^{\text{OLS}} = \log A_t - \hat\beta\log B_t$
+alone (using the fixed training-window OLS estimate $\hat\beta$ as the signal
+trigger) while using $\bt$ \emph{only} for position sizing (the long-to-short
+dollar ratio).  Since $\hat\beta$ is always available at signal time (it is
+computed on the training window before OOS evaluation begins), this
+\emph{split-signal architecture} is computationally straightforward to implement
+and would preserve the hedge quality benefit of Kalman without contaminating the
+entry trigger with the non-stationary drift term in \eqref{eq:spread_decomp}.
+
+\subsection{Testable Prediction for Calmer Samples}
+The conditional framing of this study implies a specific out-of-sample prediction.
+The Kalman strategy's cost drag scales as $N_{\text{trades}}\times c$, where
+$N_{\text{trades}}$ depends on the frequency with which $\bt$ updates cross the
+z-score threshold (and hence on the ambient $\beta$-drift rate).
+In a lower-volatility environment such as 2010--2019, where equity pairs exhibit
+slower co-movement evolution, the contamination term in \eqref{eq:spread_decomp}
+is smaller, fewer noise-driven z-score crossings occur, and Kalman's average
+holding period lengthens toward OLS's 9.6-day benchmark.
+If the average Kalman hold reaches 7--10 days in such a sample, cost drag falls
+by 60--75\% at the same 7~bps per-leg cost, placing the strategy well above the
+6--7~bps breakeven identified in Section~\ref{sec:cost_breakeven} and implying
+Sharpe parity or advantage relative to static OLS.
+The framework thus generates a \emph{testable conjecture consistent with the
+decomposition and the within-sample quartile pattern}: \textit{Kalman's Sharpe
+underperformance relative to OLS should shrink as the sample's average
+$\beta$-drift rate declines, with parity plausible at drift rates consistent
+with 6--7~bps breakeven holding periods}. (We use ``conjecture'' deliberately:
+this extrapolates a within-sample quartile pattern to between-sample dynamics,
+which requires an independent out-of-sample test for confirmation.)
+The $\beta$-drift quartile results in Table~\ref{tab:beta_drift} provide
+within-sample support ($\Delta\SR$ shrinks from $-2.46$ in Q1 to $-1.03$ in Q4),
+but a genuine test requires an out-of-sample evaluation in a structurally distinct
+calmer regime, a priority for future work.
+
+\subsection{Limitations}
+
+\textit{Data and sample scope.} The 50-name universe is drawn from a single index
+(S\&P~500) and covers January 2020 to December 2024.
+This window is intentionally chosen as a high-instability evaluation period:
+four structurally distinct macroeconomic regimes are compressed into five calendar
+years, providing unusually rich regime variation for studying dynamic estimation.
+However, this choice has a direct cost: the results are conditioned on a
+period of extraordinary structural instability and should not be extrapolated to
+calmer or longer samples without additional empirical evidence.
+In particular, the uniformly negative net-of-cost Sharpe ratios likely reflect
+the short holding periods induced by high-frequency $\beta$ updates in the
+post-COVID volatility environment; strategies evaluated over, for example, a
+2010--2019 lower-volatility window might exhibit a more favourable cost--return
+balance.  The negative net Sharpe is, however, consistent with the broader
+literature: \citet{avellaneda2010statistical} document declining pairs trading
+Sharpe ratios after 2008 as volatility regimes shift and arbitrage capital
+increases; our 2020--2024 results extend this declining trend into a further
+regime of extraordinary instability.
+Results may also not generalise to smaller-capitalisation equities, international
+markets, or pre-2020 periods.  All prices are sourced from Yahoo Finance adjusted
+closes, which apply retrospective dividend and split adjustments that may introduce
+minor look-ahead bias in the adjusted series.  Within each fold, the top $k = 10$
+pairs by cointegration quality are selected; the sensitivity of results to this choice
+of $k$ has not been systematically varied and represents a limitation of the current
+study.
+
+\textit{Transaction costs and implementation.}  The 7~bps per-leg one-way cost model
+(28~bps round-trip for both legs at entry and exit) is conservative for institutional
+trading.  At the Kalman strategy's 2.3-day average holding period, costs represent a
+dominant fraction of gross per-trade return and are the proximate cause of Sharpe
+underperformance.  Implementations with lower execution costs (direct market access,
+internalised crossing, or lower-frequency rebalancing) may recover positive Sharpe
+while retaining the drawdown benefit.
+The estimated 6--7~bps breakeven is sensitive to the Kalman strategy's very low
+annualised return volatility (0.26\%).  If realised volatility were 50\% higher
+(0.39\%), the same gross return would produce Sharpe ratios approximately 33\% lower,
+shifting the breakeven cost downward; if volatility were 50\% lower (0.13\%),
+breakeven would shift upward.  Practitioners should re-estimate this figure using
+their own execution cost and volatility assumptions.
+
+\textit{Mechanism of drawdown reduction.}  The paper attributes Kalman's 71\%
+drawdown reduction to continuous hedge ratio adaptation limiting directional exposure
+during regime transitions.  Branch~D (OLS with a matched 3-day holding cap) directly
+tests the alternative mechanical explanation: if shorter holding periods per se drove
+drawdown reduction, Branch~D would approach Kalman's MaxDD.  The data reject this
+hypothesis: Branch~D worsens MaxDD to $-1.24\%$ (vs.\ $-1.07\%$ for standard OLS),
+as the forced time-limit exits generate 3.5$\times$ standard OLS turnover without
+adaptive hedging benefit.  This result is \emph{consistent with a structural explanation}: Kalman's
+drawdown advantage cannot be explained by shorter holding periods alone and
+appears to arise from genuine online hedge ratio adaptation.  Branch~D is not a
+single-variable control (it changes both holding period and exit mechanism
+simultaneously), so a complete causal attribution requires a cleaner
+counterfactual; the result nevertheless strongly argues against the purely
+mechanical interpretation.
+
+\textit{Statistical power and bootstrap dependence.}  With 14 paired fold observations,
+the Wilcoxon test has limited power against small effect sizes.  The Sharpe results are
+nevertheless highly significant ($W=7$, $p = 0.002$) because the Kalman penalty is
+large and consistent across folds (OLS superior in 12 of 14).  The drawdown result is
+similarly robust.  Block-bootstrap corrected $p$-values (Appendix~\ref{app:blockboot},
+block size $b=2$ folds, $B=10{,}000$) confirm the directional conclusion under the
+fold-overlap correction; $b=2$ is the theoretically appropriate block size because
+only immediately adjacent folds share OOS data under the 63-day step / 126-day window design.  Bootstrap confidence intervals for the main table are
+computed with i.i.d.\ resampling of pooled OOS daily returns.  Because multiple
+pairs trade simultaneously in each fold, daily returns contain intra-fold
+cross-sectional correlation that i.i.d.\ bootstrap does not account for.  A circular
+block bootstrap would be more conservative; we expect the qualitative conclusions to
+be unaffected given the large effect sizes.
+
+\textit{Batch Viterbi within-OOS look-ahead.}
+As disclosed in Section~\ref{sec:method}, the HMM state sequence is decoded using
+the global Viterbi algorithm on the complete OOS window rather than a causal
+online decoder.  State assignments on early OOS days are therefore technically
+informed by the full 126-day observation sequence.  The practical magnitude of
+this look-ahead is bounded by the HMM's mixing properties: the contribution of
+observation $t+k$ to the Viterbi assignment at day $t$ decays geometrically in
+$k$ at a rate determined by the second eigenvalue of the transition matrix.  For the estimated 77\%/23\% calm/turbulent occupancy, which implies high
+self-loop probabilities, this decay is rapid, so the look-ahead is consequential
+primarily at regime-transition boundaries (where the global decoder identifies
+the correct state several days before a causal decoder would) and negligible
+during stable periods (which constitute the majority of OOS time by definition).
+Branch~C's reported drawdown reduction is therefore modestly optimistic near
+regime-transition points; the aggregate inflation relative to a fully causal
+implementation cannot be precisely quantified because the fitted transition
+matrices are not stored in the current pipeline and the OOS re-run with an
+online forward-pass decoder has not been performed.  We flag this re-run as a
+priority for future validation; we expect the qualitative MaxDD advantage
+of Branch~C over Branch~B to survive because it holds robustly across all 14
+folds and is largest during extended multi-week regime transitions (rate-hike
+cycle, COVID shock) rather than at single-day state boundaries.
+
+\textit{Survivorship bias.}  The one material universe addition (TSLA, December 2020)
+affects early folds.  Appendix~\ref{app:survivorship} bounds this bias at a level
+that does not alter the qualitative conclusions.
+
+\subsection{Broader Economic Implications}
+The economics of co-movement persistence in equity markets has implications beyond
+trading strategy design.  The estimated $\bt$ trajectories constitute a time-series
+proxy for inter-firm complementarity \citep{hoberg2016text} that could be used to
+study industry dynamics, competitive interactions, and supply-chain integration.
+The four-regime 2020--2024 window provides a quasi-natural experiment: exogenous
+macroeconomic shocks (COVID, Fed rate-hike cycle) allow attribution of $\bt$ drift
+to aggregate demand shocks versus firm-specific adjustments, potentially informing
+structural models of industry co-movement.

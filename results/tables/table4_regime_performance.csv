@@ -1,0 +1,5 @@
+Regime,kalman_mean_sharpe,kalman_adaptive_mean_sharpe,kalman_hmm_mean_sharpe,kalman_vgate_mean_sharpe,ols_mean_sharpe,ols_capped_mean_sharpe,kalman_mean_mdd_pct,kalman_adaptive_mean_mdd_pct,kalman_hmm_mean_mdd_pct,kalman_vgate_mean_mdd_pct,ols_mean_mdd_pct,ols_capped_mean_mdd_pct,kalman_n_trades,kalman_adaptive_n_trades,kalman_hmm_n_trades,kalman_vgate_n_trades,ols_n_trades,ols_capped_n_trades,kalman_n_folds,kalman_adaptive_n_folds,kalman_hmm_n_folds,kalman_vgate_n_folds,ols_n_folds,ols_capped_n_folds
+COVID shock,-2.22,-0.943,-2.346,-1.435,-0.912,-2.542,-0.25,-0.23,-0.18,-0.17,-0.34,-0.52,95,107,56,52,76,286,2,2,2,2,2,2
+QE recovery,-0.504,-0.824,-0.472,-0.128,0.517,-0.497,-0.2,-0.19,-0.15,-0.16,-0.4,-0.52,231,278,123,134,155,496,3,3,3,3,3,3
+Rate hike cycle,-2.505,-2.568,-1.946,-1.779,0.014,-0.674,-0.42,-0.38,-0.29,-0.27,-1.37,-1.52,338,392,176,196,198,701,5,5,5,5,5,5
+AI concentration,-2.662,-2.463,-1.89,-1.802,-0.5,-1.549,-0.3,-0.24,-0.21,-0.22,-1.56,-1.8,268,311,153,171,178,667,4,4,4,4,4,4

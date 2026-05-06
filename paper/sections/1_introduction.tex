@@ -1,0 +1,154 @@
+% 1_introduction.tex
+\section{Introduction}
+\label{sec:intro}
+
+The long-run co-movement of equity prices within a sector reflects durable economic
+complementarities: shared input costs, correlated demand shocks, and common exposure
+to industry-level technological change.  Pairs trading (the strategy of exploiting
+transient deviations from this co-movement) has been profitable over multi-decade
+horizons \citep{gatev2006pairs} and generates returns largely orthogonal to standard
+factor premia \citep{avellaneda2010statistical}.  Yet every implementation of pairs
+trading encodes a hedging assumption: the ratio $\beta$ of long-to-short position sizes
+is treated as a fixed parameter estimated on a training window and held constant
+throughout the holding period.
+
+This assumption is more fragile than it appears.  The 2020--2024 period compressed four
+structurally distinct macroeconomic regimes into five calendar years: a pandemic demand
+shock, two years of near-zero monetary policy, an aggressive rate-hike cycle, and
+concentrated AI-sector price appreciation.  Over any such multi-regime window, the
+true co-integration relationship between two equities shifts: input cost correlations
+change as supply chains restructure, demand elasticities evolve as industry boundaries
+blur, and capital structure adjustments alter financial leverage ratios.  A static
+hedge ratio $\bhat$ estimated on a 252-day training window is simply an average of
+these shifting relationships, not a reliable description of the current one.
+
+The natural remedy is a state-space model in which $\bt$ evolves as a random walk and
+is tracked online via the Kalman filter \citep{chan2013algorithmic}.  The filter's
+appeal is that it automatically discounts stale training data, adapts the hedge ratio
+to current co-movement structure, and requires only one additional hyperparameter
+$\delta$ (the process-noise scalar).  Despite this, the empirical literature on equity
+pairs trading has not subjected the Kalman approach to formal statistical inference
+on broad cross-sections of equities with walk-forward validation.
+
+A second layer of adaptation arises at the regime level.  Even a perfectly estimated
+$\bt$ generates poor signals when the spread itself is in a non-stationary regime:
+periods of elevated spread volatility, weakened autocorrelation, or deteriorating
+cointegration stability indicate that new long-short entries carry disproportionate
+risk.  A two-state Hidden Markov Model fitted on pair-specific spread features can
+identify such turbulent regimes and suppress new entries, reducing drawdown without
+necessarily sacrificing return.
+
+\subsection{Scope}
+We study how hedge ratio estimation method affects the risk--return profile of
+pairs trading under extreme structural instability.  All net-of-cost strategies
+in our 2020--2024 sample produce negative fold-mean Sharpe ratios: we do not
+claim this method is profitable at institutional 28-bps round-trip costs.
+Rather, the paper's contribution is to characterise the risk--return
+\emph{dissociation} (the finding that Kalman estimation degrades Sharpe while
+simultaneously reducing drawdown) and to decompose the mechanism behind it.
+The 2020--2024 window is an intentionally selected high-instability evaluation
+period; readers should treat the quantitative results as conditional on this
+environment and consult calmer-period evidence before generalising.
+
+\paragraph{Why negative-Sharpe results constitute a positive contribution.}
+A natural question is whether findings where all strategies produce negative
+net-of-cost Sharpe ratios are publishable on their own terms.  We argue they are,
+for five reasons.  First, \emph{gross alpha is positive} for all seven branches
+(Appendix~\ref{app:gross}): the strategies generate real pre-cost returns, and the
+negative net Sharpe is a statement about the cost-frequency interaction, not about
+the absence of signal.  Second, the \emph{risk-return dissociation} (Kalman
+degrades Sharpe while simultaneously reducing maximum drawdown by 71\%) is not a
+null result; it is a precise characterisation of the trade-off that any implementation
+decision entails.  Third, the \emph{mechanism decomposition} (Branch D) and signal
+quality analysis (Branch F) identify the proximate causes of the dissociation,
+producing actionable guidance: the Kalman filter should be framed as a risk-management
+overlay, and a posterior variance entry gate partially repairs the signal quality
+paradox.  Fourth, the \emph{cost-breakeven estimate} (6--7 bps one-way) provides
+a concrete threshold below which Kalman may become competitive, directly informing
+implementation decisions for direct-market-access practitioners.  Fifth, the
+\emph{2020--2024 period serves as an intentional stress test} that establishes an
+upper bound on Kalman's Sharpe disadvantage: the extreme $\beta$-drift rates in this
+period maximise z-score contamination (Equation~\ref{eq:spread_decomp}) and minimise
+Kalman holding periods.  In calmer samples where drift is slower, the contamination
+term shrinks, holding periods lengthen, cost drag falls, and the framework predicts
+Sharpe convergence or advantage for Kalman, a conjecture developed in
+Section~\ref{sec:discussion}.  Together these constitute a mechanistically decomposed
+characterisation of a practically important estimator choice, independent of whether
+net Sharpe is positive in this sample.
+
+\subsection{Contributions}
+This paper makes five contributions.
+
+\begin{enumerate}
+\item \textbf{Rigorous walk-forward evaluation of dynamic hedge ratio estimation.}
+  We compare seven branches (static OLS~A, Kalman~B, Kalman+HMM~C,
+  OLS with short holding cap~D, adaptive-$\delta$ Kalman~E, Kalman
+  with posterior variance entry gate~F, and a rolling-volatility regime
+  baseline~G in Appendix~\ref{app:branch_g}) under a 14-fold out-of-sample
+  walk-forward design on 50 S\&P~500 equities (2020--2024).  BCa bootstrap
+  95\% CIs and Wilcoxon signed-rank tests provide formal inference.  Contrary
+  to standard practitioner expectation, continuous hedge ratio adaptation
+  degrades net Sharpe ratio through higher turnover while simultaneously reducing
+  tail risk by 71\%, a dissociation that holds across all $\delta$ values and
+  sub-specifications.
+
+\item \textbf{Formal decomposition of the signal quality paradox.}
+  Dynamic estimation reduces fold-mean MaxDD by 71\% ($-0.31\%$ vs.\ $-1.07\%$)
+  but at substantially lower Sharpe ($-2.08$ vs.\ $-0.16$), driven by a
+  \emph{signal quality paradox} with a formal theoretical basis:
+  the Kalman spread decomposes as
+  $\et^{\text{Kalman}} = \et^{\text{OLS}} + (\bhat - \bt)\log B_t$,
+  where the contamination term (a product of a random-walk $\beta$-drift
+  and an I(1) price series) renders the standard z-score non-stationary under
+  active hedge ratio drift (Section~\ref{sec:signals}, Equation~\ref{eq:spread_decomp}).
+  This provides a theoretical explanation for why Kalman's signal-exit win rate
+  collapses to 52.7\% versus OLS's 85.3\%: z-score crossings are partly triggered
+  by $\bt$ revision rather than genuine spread widening.  The Branch~F posterior
+  variance gate is a theoretically grounded partial correction ($P_t$ proxies the
+  severity of the contamination term), recovering the win rate to 54.8\% and Sharpe
+  to $-1.38$.
+
+\item \textbf{Mechanism decomposition via matched holding-cap baseline (Branch D).}
+  A 3-day OLS holding cap worsens fold-mean MaxDD to $-1.24\%$ (worse than
+  standard OLS at $-1.07\%$), as 81.5\% of forced time-limit exits generate
+  3.5$\times$ standard turnover without adaptive hedging.  This result is
+  \emph{consistent with a structural explanation}: Kalman's 71\% drawdown advantage
+  cannot be explained by shorter holding periods alone and appears to arise from
+  genuine online hedge ratio adaptation (Branch~D is not a single-variable control;
+  it changes both holding period and exit mechanism simultaneously).
+
+\item \textbf{Signal quality repair via posterior variance entry gate (Branch F).}
+  Scaling the entry threshold proportionally to Kalman posterior variance $P_t$
+  raises the signal-exit win rate from 52.7\% to 54.8\% and improves fold-mean
+  Sharpe from $-2.08$ to $-1.38$ while preserving drawdown containment, making it
+  the first mechanism-based intervention addressing the signal quality paradox.
+
+\item \textbf{Adaptive-$\delta$ Kalman and cost-breakeven analysis.}
+  Per-pair drift-proportional $\delta$ (Branch~E) maintains drawdown containment
+  ($-0.28\%$) with fold-mean Sharpe $-1.93$.  A cost-breakeven analysis
+  estimates the Kalman--OLS Sharpe crossover at approximately 6--7 bps one-way:
+  below this threshold, Kalman may be competitive with OLS while retaining its
+  drawdown advantage, suggesting its underperformance is primarily a
+  cost-frequency interaction rather than a fundamental return deficit.
+\end{enumerate}
+
+\subsection{Economic Framing}
+The time-varying hedge ratio $\bt$ admits a natural economic interpretation beyond its
+statistical role.  In the log-price cointegration framework, $\bt$ encodes the intensity
+of economic co-movement between the pair --- a rising $\bt$ is consistent with
+increasing product-market proximity \citep{hoberg2016text}, convergence in factor
+exposures, or shared macroeconomic sensitivity; a falling $\bt$ may signal incipient
+divergence arising from competitive dynamics or supply-chain decoupling.  The regime state
+$\St \in \{\calm, \turb\}$ identified by the HMM similarly maps to economically
+interpretable conditions: turbulent regimes correspond to periods in which the
+equilibrium relationship is temporarily suspended, consistent with microstructure
+distress or transient sector rotation.
+
+\subsection{Roadmap}
+Section~\ref{sec:related} reviews related work.
+Section~\ref{sec:data} describes the data and pair-selection procedure.
+Section~\ref{sec:method} presents the methodology for each branch and the inference
+framework.
+Section~\ref{sec:results} reports the main results.
+Section~\ref{sec:discussion} discusses economic interpretation and limitations.
+Section~\ref{sec:conclusion} concludes.
