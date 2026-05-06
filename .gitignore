@@ -38,3 +38,4 @@ paper/*.lot
 
 # ── Large data (keep in results/ but exclude if above GitHub 100 MB limit) ────
 # results/walk_forward_results.pkl
+paper/
